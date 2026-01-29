@@ -217,7 +217,7 @@ export const ro: TranslationKeys = {
     // Additional localization keys
     years: "ani",
     averageLast7Days: "Medie ultimele 7 zile",
-    adherenceLast30Days: "Aderență ultimele 30 zile",
+    adherenceLast30Days: "Aderență ultimele 7 zile",
     status: "Status",
     excellent: "Excelent",
     needsAttention: "Necesită atenție",
@@ -307,7 +307,8 @@ export const ro: TranslationKeys = {
     generalSupport: "Împărtășește-ți călătoria și conectează-te cu alții",
     symptomManagement: "Discută simptome specifice și strategii de coping",
     lifestyleNutrition: "Împărtășește sfaturi pentru dietă, exerciții și viața zilnică",
-    medicalAppointments: "Pregătește-te și discută vizitele la doctor"
+    medicalAppointments: "Pregătește-te și discută vizitele la doctor",
+    activeMembers: "membri activi"
   },
   
   language: {

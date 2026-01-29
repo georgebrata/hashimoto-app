@@ -324,6 +324,7 @@ export interface TranslationKeys {
     symptomManagement: string;
     lifestyleNutrition: string;
     medicalAppointments: string;
+    activeMembers: string;
   };
   
   // Language selector

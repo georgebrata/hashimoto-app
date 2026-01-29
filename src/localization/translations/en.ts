@@ -307,7 +307,8 @@ export const en: TranslationKeys = {
     generalSupport: "Share your journey and connect with others",
     symptomManagement: "Discuss specific symptoms and coping strategies",
     lifestyleNutrition: "Share tips for diet, exercise, and daily living",
-    medicalAppointments: "Prepare for and discuss doctor visits"
+    medicalAppointments: "Prepare for and discuss doctor visits",
+    activeMembers: "active members"
   },
   
   language: {

@@ -82,7 +82,7 @@ export const SocialPage: React.FC = () => {
                 
                 <div className="flex items-center text-sm text-gray-600">
                   <Users className="h-4 w-4 mr-2" />
-                  <span>24 active members</span>
+                  <span>{Math.floor(Math.random() * 40) + 10} {t.social.activeMembers}</span>
                 </div>
               </div>
             </div>

@@ -307,7 +307,8 @@ export const th: TranslationKeys = {
     generalSupport: "แบ่งปันการเดินทางของคุณและเชื่อมต่อกับผู้อื่น",
     symptomManagement: "พูดคุยเกี่ยวกับอาการเฉพาะและกลยุทธ์การรับมือ",
     lifestyleNutrition: "แบ่งปันเคล็ดลับสำหรับอาหาร การออกกำลังกาย และการใช้ชีวิตประจำวัน",
-    medicalAppointments: "เตรียมตัวและพูดคุยเกี่ยวกับการนัดพบแพทย์"
+    medicalAppointments: "เตรียมตัวและพูดคุยเกี่ยวกับการนัดพบแพทย์",
+    activeMembers: "สมาชิกที่ใช้งานอยู่"
   },
   
   language: {

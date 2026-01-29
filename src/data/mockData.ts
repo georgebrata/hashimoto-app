@@ -36,8 +36,8 @@ export const mockDailyTracking: DailyTracking[] = Array.from({ length: 30 }, (_,
     physicalActivityMinutes: Math.floor(Math.random() * 60), // 0-60 minutes
     dietType: ['anti-inflammatory', 'mediterranean', 'regular'][Math.floor(Math.random() * 3)],
     problematicFoods: Math.random() > 0.7 ? ['gluten'] : [],
-    energyLevel: Math.floor(Math.random() * 5) + 1,
-    stressLevel: Math.floor(Math.random() * 5) + 1,
+    energyLevel: Math.floor(Math.random() * 10) + 3,
+    stressLevel: Math.floor(Math.random() * 10) + 1,
     notes: i % 5 === 0 ? 'Feeling better today' : undefined
   };
 });
