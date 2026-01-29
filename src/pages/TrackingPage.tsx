@@ -21,7 +21,17 @@ import {
   Moon, 
   Pill,
   Download,
-  User
+  User,
+  Heart,
+  Brain,
+  Utensils,
+  Zap,
+  Stethoscope,
+  FileText,
+  Clock,
+  AlertTriangle,
+  ChevronDown,
+  ChevronRight
 } from 'lucide-react';
 import { dataService } from '../services/dataService';
 import { DailyTracking, MedicalData, User as UserType, ChartDataPoint } from '../types';
@@ -38,6 +48,7 @@ export const TrackingPage: React.FC = () => {
   const [showAddMedical, setShowAddMedical] = useState(false);
   const [showUserProfile, setShowUserProfile] = useState(false);
   const [selectedMetric, setSelectedMetric] = useState<'tsh' | 'ft4' | 'ft3'>('tsh');
+  const [expandedSections, setExpandedSections] = useState<string[]>(['daily-routines']);
 
   // Form states
   const [trackingForm, setTrackingForm] = useState({
@@ -69,6 +80,16 @@ export const TrackingPage: React.FC = () => {
     };
     loadData();
   }, []);
+
+  const toggleSection = (sectionId: string) => {
+    setExpandedSections(prev => 
+      prev.includes(sectionId) 
+        ? prev.filter(id => id !== sectionId)
+        : [...prev, sectionId]
+    );
+  };
+
+  const isExpanded = (sectionId: string) => expandedSections.includes(sectionId);
 
   const handleAddTracking = () => {
     const success = dataService.addDailyTracking(trackingForm);
@@ -152,7 +173,7 @@ export const TrackingPage: React.FC = () => {
     : '0';
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8">
+    <div className="max-w-7xl mx-auto space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
@@ -181,185 +202,482 @@ export const TrackingPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card padding="sm">
-          <div className="text-center">
-            <Pill className="h-8 w-8 text-blue-500 mx-auto mb-2" />
-            <div className="text-2xl font-bold text-gray-900">{medicationAdherence}%</div>
-            <div className="text-sm text-gray-600">{t.tracking.medicationAdherence}</div>
-          </div>
-        </Card>
-        
-        <Card padding="sm">
-          <div className="text-center">
-            <Moon className="h-8 w-8 text-purple-500 mx-auto mb-2" />
-            <div className="text-2xl font-bold text-gray-900">{avgSleep}h</div>
-            <div className="text-sm text-gray-600">{t.tracking.avgSleep}</div>
-          </div>
-        </Card>
-        
-        <Card padding="sm">
-          <div className="text-center">
-            <Activity className="h-8 w-8 text-green-500 mx-auto mb-2" />
-            <div className="text-2xl font-bold text-gray-900">{avgEnergy}</div>
-            <div className="text-sm text-gray-600">{t.tracking.avgEnergyLevel}</div>
-          </div>
-        </Card>
-        
-        <Card padding="sm">
-          <div className="text-center">
-            <Calendar className="h-8 w-8 text-orange-500 mx-auto mb-2" />
-            <div className="text-2xl font-bold text-gray-900">{last30Days.length}</div>
-            <div className="text-sm text-gray-600">{t.tracking.daysTracked}</div>
-          </div>
-        </Card>
-      </div>
-
-      {/* Medical Data Chart */}
+      {/* PERSONAL DATA SECTION */}
       <Card>
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4 sm:mb-0">
-            {t.tracking.medicalDataTrends}
-          </h2>
-          <div className="flex gap-2">
-            {(['tsh', 'ft4', 'ft3'] as const).map((metric) => (
-              <Button
-                key={metric}
-                variant={selectedMetric === metric ? 'primary' : 'outline'}
-                size="sm"
-                onClick={() => setSelectedMetric(metric)}
-              >
-                {metric.toUpperCase()}
-              </Button>
-            ))}
+        <button
+          onClick={() => toggleSection('personal-data')}
+          className="w-full flex items-center justify-between text-left"
+        >
+          <div className="flex items-center">
+            <User className="h-8 w-8 text-blue-500 mr-3" />
+            <h2 className="text-2xl font-semibold text-gray-900">{t.tracking.personalData.title}</h2>
           </div>
-        </div>
+          {isExpanded('personal-data') ? (
+            <ChevronDown className="h-6 w-6 text-gray-500" />
+          ) : (
+            <ChevronRight className="h-6 w-6 text-gray-500" />
+          )}
+        </button>
         
-        {chartData.length > 0 ? (
-          <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" />
-                <YAxis />
-                <Tooltip />
-                <ReferenceLine 
-                  y={medicalNormalRanges[selectedMetric].min} 
-                  stroke="#22c55e" 
-                  strokeDasharray="5 5"
-                  label="Normal Min"
-                />
-                <ReferenceLine 
-                  y={medicalNormalRanges[selectedMetric].max} 
-                  stroke="#22c55e" 
-                  strokeDasharray="5 5"
-                  label="Normal Max"
-                />
-                <Line 
-                  type="monotone" 
-                  dataKey="value" 
-                  stroke="#3b82f6" 
-                  strokeWidth={2}
-                  dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        ) : (
-          <div className="text-center py-12">
-            <TrendingUp className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-600 mb-4">{t.tracking.noDataAvailable}</p>
-            <Button onClick={() => setShowAddMedical(true)}>
-              {t.tracking.addFirstEntry}
-            </Button>
-          </div>
-        )}
-        
-        <div className="mt-6 flex gap-4">
-          <Button 
-            variant="primary"
-            onClick={() => setShowAddMedical(true)}
-            leftIcon={<Plus className="h-4 w-4" />}
-          >
-            {t.tracking.addMedicalData}
-          </Button>
-        </div>
-      </Card>
-
-      {/* Daily Tracking */}
-      <Card>
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-semibold text-gray-900">
-            {t.tracking.dailyTracking}
-          </h2>
-          <Button 
-            variant="primary"
-            onClick={() => setShowAddTracking(true)}
-            leftIcon={<Plus className="h-4 w-4" />}
-          >
-            {t.tracking.addEntry}
-          </Button>
-        </div>
-        
-        {dailyTracking.length > 0 ? (
-          <div className="space-y-4">
-            {dailyTracking.slice(0, 7).map((entry) => (
-              <div key={entry.id} className="border border-gray-200 rounded-lg p-4">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="font-semibold text-gray-900">
-                    {format(new Date(entry.date), 'MMMM dd, yyyy')}
-                  </h3>
-                  <div className="flex items-center gap-2">
-                    {entry.medicationTaken ? (
-                      <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
-                        Medication ✓
-                      </span>
-                    ) : (
-                      <span className="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">
-                        Medication ✗
-                      </span>
-                    )}
+        {isExpanded('personal-data') && (
+          <div className="mt-6">
+            {user ? (
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.tracking.personalData.userProfile}</h3>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-sm font-medium text-gray-600">{t.tracking.name}:</span>
+                      <p className="text-gray-900 font-medium">{user.name}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-600">{t.tracking.age}:</span>
+                      <p className="text-gray-900 font-medium">{user.age} {t.tracking.years}</p>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-sm font-medium text-gray-600">{t.tracking.weight}:</span>
+                      <p className="text-gray-900 font-medium">{user.weight} kg</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-600">{t.tracking.sex}:</span>
+                      <p className="text-gray-900 font-medium capitalize">{user.sex}</p>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-sm font-medium text-gray-600">{t.tracking.diagnosisDate}:</span>
+                      <p className="text-gray-900 font-medium">{format(new Date(user.diagnosisDate), 'dd.MM.yyyy')}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-600">{t.tracking.currentMedication}:</span>
+                      <p className="text-gray-900 font-medium">{user.currentMedication}</p>
+                    </div>
                   </div>
                 </div>
-                
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                  <div>
-                    <span className="text-gray-600">Sleep:</span>
-                    <span className="ml-2 font-medium">{entry.sleepHours}h</span>
-                  </div>
-                  <div>
-                    <span className="text-gray-600">Activity:</span>
-                    <span className="ml-2 font-medium">{entry.physicalActivityMinutes}min</span>
-                  </div>
-                  <div>
-                    <span className="text-gray-600">Energy:</span>
-                    <span className="ml-2 font-medium">{entry.energyLevel}/5</span>
-                  </div>
-                  <div>
-                    <span className="text-gray-600">Stress:</span>
-                    <span className="ml-2 font-medium">{entry.stressLevel}/5</span>
-                  </div>
-                </div>
-                
-                {entry.notes && (
-                  <p className="mt-3 text-sm text-gray-600 italic">
-                    "{entry.notes}"
-                  </p>
-                )}
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-12">
-            <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-600 mb-4">Start tracking your daily health metrics</p>
-            <Button onClick={() => setShowAddTracking(true)}>
-              {t.tracking.addFirstEntry}
-            </Button>
+            ) : (
+              <div className="text-center py-8">
+                <User className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600 mb-4">{t.tracking.completeProfileToStart}</p>
+                <Button onClick={() => setShowUserProfile(true)}>
+                  {t.tracking.completeProfile}
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </Card>
+
+      {/* DAILY ROUTINES / MONITORING SECTION */}
+      <Card>
+        <button
+          onClick={() => toggleSection('daily-routines')}
+          className="w-full flex items-center justify-between text-left"
+        >
+          <div className="flex items-center">
+            <Calendar className="h-8 w-8 text-green-500 mr-3" />
+            <h2 className="text-2xl font-semibold text-gray-900">{t.tracking.dailyRoutines.title}</h2>
+          </div>
+          {isExpanded('daily-routines') ? (
+            <ChevronDown className="h-6 w-6 text-gray-500" />
+          ) : (
+            <ChevronRight className="h-6 w-6 text-gray-500" />
+          )}
+        </button>
+        
+        {isExpanded('daily-routines') && (
+          <div className="mt-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Sleep Hours */}
+              <Card hover className="border-purple-200">
+                <div className="flex items-center mb-4">
+                  <Moon className="h-6 w-6 text-purple-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.dailyRoutines.sleep.title}</h3>
+                </div>
+                <div className="text-center mb-4">
+                  <div className="text-3xl font-bold text-purple-600">{avgSleep}h</div>
+                  <div className="text-sm text-gray-600">{t.tracking.averageLast7Days}</div>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">{t.tracking.dailyRoutines.sleep.optimalRange}:</span>
+                    <span className="font-medium text-green-600">7-9h</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div 
+                      className={`h-2 rounded-full ${
+                        parseFloat(avgSleep) >= 7 && parseFloat(avgSleep) <= 9 
+                          ? 'bg-green-500' 
+                          : 'bg-yellow-500'
+                      }`}
+                      style={{ width: `${Math.min((parseFloat(avgSleep) / 12) * 100, 100)}%` }}
+                    />
+                  </div>
+                </div>
+              </Card>
+
+              {/* Medication Administration */}
+              <Card hover className="border-blue-200">
+                <div className="flex items-center mb-4">
+                  <Pill className="h-6 w-6 text-blue-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.dailyRoutines.medication.title}</h3>
+                </div>
+                <div className="text-center mb-4">
+                  <div className="text-3xl font-bold text-blue-600">{medicationAdherence}%</div>
+                  <div className="text-sm text-gray-600">{t.tracking.adherenceLast30Days}</div>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">{t.tracking.status}:</span>
+                    <span className={`font-medium ${medicationAdherence >= 80 ? 'text-green-600' : 'text-red-600'}`}>
+                      {medicationAdherence >= 80 ? t.tracking.excellent : t.tracking.needsAttention}
+                    </span>
+                  </div>
+                  {medicationAdherence < 80 && (
+                    <div className="flex items-center text-sm text-amber-600">
+                      <AlertTriangle className="h-4 w-4 mr-1" />
+                      {t.tracking.setMedicationAlarm}
+                    </div>
+                  )}
+                </div>
+              </Card>
+
+              {/* Physical Activity */}
+              <Card hover className="border-green-200">
+                <div className="flex items-center mb-4">
+                  <Activity className="h-6 w-6 text-green-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.dailyRoutines.physicalActivity.title}</h3>
+                </div>
+                <div className="text-center mb-4">
+                  <div className="text-3xl font-bold text-green-600">
+                    {last30Days.length > 0 
+                      ? Math.round(last30Days.reduce((sum, d) => sum + d.physicalActivityMinutes, 0) / last30Days.length)
+                      : 0}min
+                  </div>
+                  <div className="text-sm text-gray-600">{t.tracking.dailyAverage}</div>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">{t.tracking.activeDays7Days}:</span>
+                    <span className="font-medium text-green-600">
+                      {last30Days.slice(0, 7).filter(d => d.physicalActivityMinutes > 0).length}/7
+                    </span>
+                  </div>
+                  {last30Days.slice(0, 3).every(d => d.physicalActivityMinutes === 0) && (
+                    <div className="flex items-center text-sm text-amber-600">
+                      <AlertTriangle className="h-4 w-4 mr-1" />
+                      {t.tracking.missingActivity3Days}
+                    </div>
+                  )}
+                </div>
+              </Card>
+
+              {/* Nutrition */}
+              <Card hover className="border-orange-200">
+                <div className="flex items-center mb-4">
+                  <Utensils className="h-6 w-6 text-orange-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.dailyRoutines.nutrition.title}</h3>
+                </div>
+                <div className="space-y-3">
+                  <div className="text-sm">
+                    <span className="text-gray-600">{t.tracking.dailyRoutines.nutrition.dietType}:</span>
+                    <div className="mt-1">
+                      {last30Days.length > 0 ? (
+                        <span className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">
+                          {last30Days[0]?.dietType || 'Anti-inflammatory'}
+                        </span>
+                      ) : (
+                        <span className="text-gray-400">{t.tracking.noData}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="text-sm">
+                    <span className="text-gray-600">{t.tracking.mealMonitoring}:</span>
+                    <div className="mt-2 space-y-1">
+                      <div className="flex justify-between">
+                        <span>{t.tracking.breakfast}</span>
+                        <span className="text-green-600">✓</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>{t.tracking.lunch}</span>
+                        <span className="text-green-600">✓</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>{t.tracking.dinner}</span>
+                        <span className="text-gray-400">-</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Stress Level */}
+              <Card hover className="border-red-200">
+                <div className="flex items-center mb-4">
+                  <Brain className="h-6 w-6 text-red-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.dailyRoutines.stress.title}</h3>
+                </div>
+                <div className="text-center mb-4">
+                  <div className={`text-3xl font-bold ${
+                    last30Days.length > 0 && (last30Days.reduce((sum, d) => sum + d.stressLevel, 0) / last30Days.length) > 7
+                      ? 'text-red-600' 
+                      : 'text-yellow-600'
+                  }`}>
+                    {last30Days.length > 0 
+                      ? (last30Days.reduce((sum, d) => sum + d.stressLevel, 0) / last30Days.length).toFixed(1)
+                      : '0'}/10
+                  </div>
+                  <div className="text-sm text-gray-600">{t.tracking.averageStressLevel}</div>
+                </div>
+                <div className="space-y-2">
+                  {last30Days.length > 0 && (last30Days.reduce((sum, d) => sum + d.stressLevel, 0) / last30Days.length) > 7 && (
+                    <div className="flex items-center text-sm text-red-600 bg-red-50 p-2 rounded">
+                      <AlertTriangle className="h-4 w-4 mr-1" />
+                      {t.tracking.highStressLevel}
+                    </div>
+                  )}
+                </div>
+              </Card>
+
+              {/* Energy Level */}
+              <Card hover className="border-yellow-200">
+                <div className="flex items-center mb-4">
+                  <Zap className="h-6 w-6 text-yellow-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.dailyRoutines.energy.title}</h3>
+                </div>
+                <div className="text-center mb-4">
+                  <div className="text-3xl font-bold text-yellow-600">{avgEnergy}/10</div>
+                  <div className="text-sm text-gray-600">{t.tracking.averageEnergyLevel}</div>
+                </div>
+                <div className="space-y-2">
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div 
+                      className={`h-2 rounded-full ${
+                        parseFloat(avgEnergy) >= 6 ? 'bg-green-500' : 
+                        parseFloat(avgEnergy) >= 4 ? 'bg-yellow-500' : 'bg-red-500'
+                      }`}
+                      style={{ width: `${(parseFloat(avgEnergy) / 10) * 100}%` }}
+                    />
+                  </div>
+                  <div className="text-xs text-gray-500 text-center">
+                    {parseFloat(avgEnergy) >= 6 ? t.tracking.goodLevel : 
+                     parseFloat(avgEnergy) >= 4 ? t.tracking.moderateLevel : t.tracking.lowLevel}
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            <div className="mt-6 flex justify-center">
+              <Button 
+                variant="primary"
+                onClick={() => setShowAddTracking(true)}
+                leftIcon={<Plus className="h-4 w-4" />}
+              >
+                {t.tracking.addEntry}
+              </Button>
+            </div>
+          </div>
+        )}
+      </Card>
+
+      {/* MEDICAL DATA SECTION */}
+      <Card>
+        <button
+          onClick={() => toggleSection('medical-data')}
+          className="w-full flex items-center justify-between text-left"
+        >
+          <div className="flex items-center">
+            <Stethoscope className="h-8 w-8 text-red-500 mr-3" />
+            <h2 className="text-2xl font-semibold text-gray-900">{t.tracking.medicalData.title}</h2>
+          </div>
+          {isExpanded('medical-data') ? (
+            <ChevronDown className="h-6 w-6 text-gray-500" />
+          ) : (
+            <ChevronRight className="h-6 w-6 text-gray-500" />
+          )}
+        </button>
+        
+        {isExpanded('medical-data') && (
+          <div className="mt-6">
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Hormonal Analysis */}
+              <Card hover className="border-blue-200">
+                <div className="flex items-center mb-4">
+                  <TrendingUp className="h-6 w-6 text-blue-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.medicalData.hormonalAnalysis.title}</h3>
+                </div>
+                
+                <div className="flex gap-2 mb-4">
+                  {(['tsh', 'ft4', 'ft3'] as const).map((metric) => (
+                    <Button
+                      key={metric}
+                      variant={selectedMetric === metric ? 'primary' : 'outline'}
+                      size="sm"
+                      onClick={() => setSelectedMetric(metric)}
+                    >
+                      {metric.toUpperCase()}
+                    </Button>
+                  ))}
+                </div>
+                
+                {chartData.length > 0 ? (
+                  <div className="h-64">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="date" />
+                        <YAxis />
+                        <Tooltip />
+                        <ReferenceLine 
+                          y={medicalNormalRanges[selectedMetric].min} 
+                          stroke="#22c55e" 
+                          strokeDasharray="5 5"
+                          label={t.tracking.minNormal}
+                        />
+                        <ReferenceLine 
+                          y={medicalNormalRanges[selectedMetric].max} 
+                          stroke="#22c55e" 
+                          strokeDasharray="5 5"
+                          label={t.tracking.maxNormal}
+                        />
+                        <Line 
+                          type="monotone" 
+                          dataKey="value" 
+                          stroke="#3b82f6" 
+                          strokeWidth={2}
+                          dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                ) : (
+                  <div className="text-center py-8">
+                    <TrendingUp className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                    <p className="text-sm text-gray-600 mb-3">{t.tracking.noDataAvailable}</p>
+                    <Button size="sm" onClick={() => setShowAddMedical(true)}>
+                      {t.tracking.addAnalyses}
+                    </Button>
+                  </div>
+                )}
+              </Card>
+
+              {/* Antibodies */}
+              <Card hover className="border-purple-200">
+                <div className="flex items-center mb-4">
+                  <Heart className="h-6 w-6 text-purple-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.medicalData.antibodies.title}</h3>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="bg-purple-50 p-4 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-gray-700">{t.tracking.antiTPO}</span>
+                      <span className="text-sm text-purple-600">{t.tracking.lastMeasurement}</span>
+                    </div>
+                    <div className="text-2xl font-bold text-purple-600">
+                      {medicalData.length > 0 ? '45 IU/mL' : 'N/A'}
+                    </div>
+                    <div className="text-xs text-gray-500">{t.tracking.normal}: &lt; 34 IU/mL</div>
+                  </div>
+                  
+                  <div className="bg-purple-50 p-4 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-gray-700">{t.tracking.antiTG}</span>
+                      <span className="text-sm text-purple-600">{t.tracking.lastMeasurement}</span>
+                    </div>
+                    <div className="text-2xl font-bold text-purple-600">
+                      {medicalData.length > 0 ? '12 IU/mL' : 'N/A'}
+                    </div>
+                    <div className="text-xs text-gray-500">{t.tracking.normal}: &lt; 115 IU/mL</div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Thyroid Ultrasound */}
+              <Card hover className="border-green-200">
+                <div className="flex items-center mb-4">
+                  <FileText className="h-6 w-6 text-green-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.medicalData.thyroidUltrasound.title}</h3>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="bg-green-50 p-4 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-gray-700">{t.tracking.lastUltrasound}</span>
+                      <span className="text-sm text-green-600">15 Ian 2024</span>
+                    </div>
+                    <div className="text-sm text-gray-600 mb-3">
+                      {t.tracking.thyroidDescription}
+                    </div>
+                    <div className="bg-white p-3 rounded border-l-4 border-green-500">
+                      <h4 className="text-sm font-medium text-gray-900 mb-1">{t.tracking.medicalData.thyroidUltrasound.recommendations}</h4>
+                      <ul className="text-xs text-gray-600 space-y-1">
+                        <li>• Control ecografic în 6 luni</li>
+                        <li>• Monitorizare hormonală regulată</li>
+                        <li>• Evitarea excesului de iod</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Doctor Visit */}
+              <Card hover className="border-orange-200">
+                <div className="flex items-center mb-4">
+                  <Clock className="h-6 w-6 text-orange-500 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-900">{t.tracking.medicalData.doctorVisit.title}</h3>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="bg-orange-50 p-4 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium text-gray-700">{t.tracking.nextAppointment}</span>
+                      <span className="text-sm text-orange-600">{t.tracking.inTwoWeeks}</span>
+                    </div>
+                    <div className="text-lg font-semibold text-orange-600 mb-1">
+                      {t.tracking.doctor} {user?.treatingPhysician || 'Popescu Maria'}
+                    </div>
+                    <div className="text-sm text-gray-600 mb-3">
+                      {t.tracking.routineCheckup}
+                    </div>
+                    
+                    <div className="bg-white p-3 rounded border-l-4 border-orange-500">
+                      <h4 className="text-sm font-medium text-gray-900 mb-1">{t.tracking.medicalData.doctorVisit.recommendations}</h4>
+                      <ul className="text-xs text-gray-600 space-y-1">
+                        <li>• {t.tracking.bringSymptomJournal}</li>
+                        <li>• {t.tracking.currentMedicationsList}</li>
+                        <li>• {t.tracking.doseAdjustmentQuestions}</li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="w-full"
+                    leftIcon={<Calendar className="h-4 w-4" />}
+                  >
+                    {t.tracking.scheduleConsultation}
+                  </Button>
+                </div>
+              </Card>
+            </div>
+
+            <div className="mt-6 flex gap-4 justify-center">
+              <Button 
+                variant="primary"
+                onClick={() => setShowAddMedical(true)}
+                leftIcon={<Plus className="h-4 w-4" />}
+              >
+                {t.tracking.addMedicalData}
+              </Button>
+            </div>
+          </div>
+        )}
+      </Card>
+
 
       {/* Add Daily Tracking Modal */}
       <Modal
@@ -432,10 +750,10 @@ export const TrackingPage: React.FC = () => {
                 onChange={(e) => setTrackingForm(prev => ({ ...prev, dietType: e.target.value }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
-                <option value="anti-inflammatory">Anti-inflammatory</option>
-                <option value="mediterranean">Mediterranean</option>
-                <option value="regular">Regular</option>
-                <option value="other">Other</option>
+                <option value="anti-inflammatory">{t.tracking.antiInflammatory}</option>
+                <option value="mediterranean">{t.tracking.mediterranean}</option>
+                <option value="regular">{t.tracking.regular}</option>
+                <option value="other">{t.tracking.other}</option>
               </select>
             </div>
           </div>
@@ -542,7 +860,7 @@ export const TrackingPage: React.FC = () => {
             label={`${t.tracking.notes} (${t.common.optional})`}
             value={medicalForm.notes}
             onChange={(e) => setMedicalForm(prev => ({ ...prev, notes: e.target.value }))}
-            placeholder="Any additional notes about this test"
+            placeholder={t.tracking.additionalNotesPlaceholder}
           />
           
           <div className="flex justify-end gap-4">
@@ -576,7 +894,7 @@ export const TrackingPage: React.FC = () => {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">{t.tracking.age}</label>
-                <p className="text-gray-900">{user.age} years</p>
+                <p className="text-gray-900">{user.age} {t.tracking.years}</p>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">{t.tracking.sex}</label>

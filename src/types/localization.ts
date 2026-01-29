@@ -1,4 +1,4 @@
-export type Language = 'en' | 'ro';
+export type Language = 'en' | 'ro' | 'th';
 
 export interface LanguageOption {
   code: Language;
@@ -125,6 +125,79 @@ export interface TranslationKeys {
   tracking: {
     title: string;
     subtitle: string;
+    
+    // Personal Data Section
+    personalData: {
+      title: string;
+      userProfile: string;
+      profileHeader: string;
+      personalInfo: string;
+    };
+    
+    // Daily Routines Section
+    dailyRoutines: {
+      title: string;
+      sleep: {
+        title: string;
+        dailyInput: string;
+        sleepChart: string;
+        optimalRange: string;
+      };
+      medication: {
+        title: string;
+        confirmation: string;
+        medicationChart: string;
+        timeAlerts: string;
+      };
+      physicalActivity: {
+        title: string;
+        activeDays: string;
+        activityChart: string;
+        missingReminder: string;
+      };
+      nutrition: {
+        title: string;
+        dailyMeals: string;
+        nutritionCard: string;
+        dietType: string;
+        intolerances: string;
+      };
+      stress: {
+        title: string;
+        score: string;
+        stressChart: string;
+        highAlert: string;
+      };
+      energy: {
+        title: string;
+        score: string;
+        energyChart: string;
+      };
+    };
+    
+    // Medical Data Section
+    medicalData: {
+      title: string;
+      hormonalAnalysis: {
+        title: string;
+        evolutionChart: string;
+      };
+      antibodies: {
+        title: string;
+        antibodyChart: string;
+      };
+      thyroidUltrasound: {
+        title: string;
+        recommendations: string;
+      };
+      doctorVisit: {
+        title: string;
+        reminder: string;
+        recommendations: string;
+      };
+    };
+    
+    // Legacy fields for compatibility
     medicationAdherence: string;
     avgSleep: string;
     avgEnergyLevel: string;
@@ -154,12 +227,83 @@ export interface TranslationKeys {
     diagnosisDate: string;
     currentMedication: string;
     treatingPhysician: string;
+    
+    // Additional localization keys
+    years: string;
+    averageLast7Days: string;
+    adherenceLast30Days: string;
+    status: string;
+    excellent: string;
+    needsAttention: string;
+    setMedicationAlarm: string;
+    dailyAverage: string;
+    activeDays7Days: string;
+    missingActivity3Days: string;
+    noData: string;
+    mealMonitoring: string;
+    breakfast: string;
+    lunch: string;
+    dinner: string;
+    averageStressLevel: string;
+    highStressLevel: string;
+    averageEnergyLevel: string;
+    goodLevel: string;
+    moderateLevel: string;
+    lowLevel: string;
+    completeProfileToStart: string;
+    completeProfile: string;
+    addAnalyses: string;
+    antiTPO: string;
+    antiTG: string;
+    lastMeasurement: string;
+    normal: string;
+    lastUltrasound: string;
+    thyroidDescription: string;
+    nextAppointment: string;
+    inTwoWeeks: string;
+    doctor: string;
+    routineCheckup: string;
+    bringSymptomJournal: string;
+    currentMedicationsList: string;
+    doseAdjustmentQuestions: string;
+    scheduleConsultation: string;
+    antiInflammatory: string;
+    mediterranean: string;
+    regular: string;
+    other: string;
+    additionalNotesPlaceholder: string;
+    minNormal: string;
+    maxNormal: string;
   };
   
   // Social Page
   social: {
     title: string;
     subtitle: string;
+    
+    // Accordion sections
+    generalChat: {
+      title: string;
+      description: string;
+      openChat: string;
+    };
+    symptomsChat: {
+      title: string;
+      description: string;
+      openChat: string;
+    };
+    lifestyleChat: {
+      title: string;
+      description: string;
+      openChat: string;
+    };
+    consultationsChat: {
+      title: string;
+      description: string;
+      openChat: string;
+    };
+    
+    // Legacy fields for compatibility
     discussionRooms: string;
     communityGuidelines: string;
     newMessage: string;

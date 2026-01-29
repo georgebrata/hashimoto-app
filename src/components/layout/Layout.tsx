@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Navigation } from './Navigation';
+import { Footer } from './Footer';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -24,10 +25,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         </div>
         
         {/* Main content */}
-        <div className="flex-1">
-          <main className="p-6">
+        <div className="flex-1 flex flex-col">
+          <main className="p-6 flex-1" style={{ minHeight: 'calc(100vh - 120px)' }}>
             {children}
           </main>
+          <Footer />
         </div>
       </div>
 
@@ -36,9 +38,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         <Navigation isOpen={isNavOpen} onToggle={toggleNav} />
         
         {/* Main content */}
-        <main className="pt-16 p-4">
-          {children}
-        </main>
+        <div className="flex flex-col min-h-screen pt-16">
+          <main className="p-4 flex-1" style={{ minHeight: 'calc(100vh - 120px)' }}>
+            {children}
+          </main>
+          <Footer />
+        </div>
       </div>
     </div>
   );

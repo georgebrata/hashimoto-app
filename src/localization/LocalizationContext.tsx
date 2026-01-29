@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import { Language, TranslationKeys } from '../types/localization';
 import { en } from './translations/en';
 import { ro } from './translations/ro';
+import { th } from './translations/th';
 import { storage } from '../services/storage';
 
 interface LocalizationContextType {
@@ -12,7 +13,8 @@ interface LocalizationContextType {
 
 const translations: Record<Language, TranslationKeys> = {
   en,
-  ro
+  ro,
+  th
 };
 
 const LocalizationContext = createContext<LocalizationContextType | undefined>(undefined);

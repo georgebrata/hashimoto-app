@@ -5,7 +5,7 @@ export const en: TranslationKeys = {
     diseaseInfo: "Mr. Hashimoto",
     dailyTips: "Daily Tips",
     tracking: "My Data",
-    community: "Community"
+    community: "Chat"
   },
   
   common: {
@@ -111,8 +111,81 @@ export const en: TranslationKeys = {
   },
   
   tracking: {
-    title: "My Health Dashboard",
+    title: "Graphics & Monitoring",
     subtitle: "Track your progress and visualize your health journey",
+    
+    // Personal Data Section
+    personalData: {
+      title: "Personal Data",
+      userProfile: "User Profile",
+      profileHeader: "Profile Header",
+      personalInfo: "Personal Information"
+    },
+    
+    // Daily Routines Section
+    dailyRoutines: {
+      title: "Daily Routines",
+      sleep: {
+        title: "Sleep Hours",
+        dailyInput: "Daily Input",
+        sleepChart: "Sleep Chart",
+        optimalRange: "Optimal Range"
+      },
+      medication: {
+        title: "Medication Administration",
+        confirmation: "Administration Confirmation",
+        medicationChart: "Medication Chart",
+        timeAlerts: "Time / Alerts"
+      },
+      physicalActivity: {
+        title: "Physical Activity",
+        activeDays: "Days with Activity",
+        activityChart: "Activity Chart",
+        missingReminder: "Reminder if Missing"
+      },
+      nutrition: {
+        title: "Nutrition",
+        dailyMeals: "Daily Meal Lists",
+        nutritionCard: "Nutrition Card",
+        dietType: "Diet Type",
+        intolerances: "Intolerances"
+      },
+      stress: {
+        title: "Stress Level",
+        score: "Score (1-10)",
+        stressChart: "Stress Chart",
+        highAlert: "Red Highlight if High"
+      },
+      energy: {
+        title: "Energy Level",
+        score: "Score (1-10)",
+        energyChart: "Energy Chart"
+      }
+    },
+    
+    // Medical Data Section
+    medicalData: {
+      title: "Medical Data",
+      hormonalAnalysis: {
+        title: "Hormonal Analysis",
+        evolutionChart: "Evolution Chart"
+      },
+      antibodies: {
+        title: "Antibodies",
+        antibodyChart: "Antibody Chart"
+      },
+      thyroidUltrasound: {
+        title: "Thyroid Ultrasound",
+        recommendations: "Recommendations"
+      },
+      doctorVisit: {
+        title: "Doctor Visit",
+        reminder: "Reminder",
+        recommendations: "Recommendations"
+      }
+    },
+    
+    // Legacy fields for compatibility
     medicationAdherence: "Medication Adherence",
     avgSleep: "Avg Sleep",
     avgEnergyLevel: "Avg Energy Level",
@@ -139,12 +212,83 @@ export const en: TranslationKeys = {
     weight: "Weight",
     diagnosisDate: "Diagnosis Date",
     currentMedication: "Current Medication",
-    treatingPhysician: "Treating Physician"
+    treatingPhysician: "Treating Physician",
+    
+    // Additional localization keys
+    years: "years",
+    averageLast7Days: "Average last 7 days",
+    adherenceLast30Days: "Adherence last 30 days",
+    status: "Status",
+    excellent: "Excellent",
+    needsAttention: "Needs attention",
+    setMedicationAlarm: "Set a medication alarm",
+    dailyAverage: "Daily average",
+    activeDays7Days: "Active days (7 days)",
+    missingActivity3Days: "Missing activity 3 days",
+    noData: "No data",
+    mealMonitoring: "Meal monitoring",
+    breakfast: "Breakfast",
+    lunch: "Lunch",
+    dinner: "Dinner",
+    averageStressLevel: "Average stress level",
+    highStressLevel: "High stress level",
+    averageEnergyLevel: "Average energy level",
+    goodLevel: "Good level",
+    moderateLevel: "Moderate level",
+    lowLevel: "Low level",
+    completeProfileToStart: "Complete your profile to start monitoring",
+    completeProfile: "Complete Profile",
+    addAnalyses: "Add Analyses",
+    antiTPO: "Anti-TPO",
+    antiTG: "Anti-TG",
+    lastMeasurement: "Last measurement",
+    normal: "Normal",
+    lastUltrasound: "Last ultrasound",
+    thyroidDescription: "Thyroid with low echogenicity, multiple nodules under 1cm",
+    nextAppointment: "Next appointment",
+    inTwoWeeks: "In 2 weeks",
+    doctor: "Dr.",
+    routineCheckup: "Routine checkup + hormonal analyses",
+    bringSymptomJournal: "Bring symptom journal",
+    currentMedicationsList: "Current medications list",
+    doseAdjustmentQuestions: "Questions about dose adjustment",
+    scheduleConsultation: "Schedule Consultation",
+    antiInflammatory: "Anti-inflammatory",
+    mediterranean: "Mediterranean",
+    regular: "Regular",
+    other: "Other",
+    additionalNotesPlaceholder: "Any additional notes about this test",
+    minNormal: "Min Normal",
+    maxNormal: "Max Normal"
   },
   
   social: {
-    title: "Community Support",
-    subtitle: "Connect with others on similar journeys. Share experiences, find support, and discover you're not alone in managing Hashimoto's.",
+    title: "Chat",
+    subtitle: "Connect with others through thematic discussions and shared experiences.",
+    
+    // Accordion sections
+    generalChat: {
+      title: "General Chat",
+      description: "Share your personal journey and connect with others who understand what you're going through.",
+      openChat: "Open Group Chat"
+    },
+    symptomsChat: {
+      title: "Symptoms and Differentiation",
+      description: "Discuss specific symptoms, how to recognize them, and share coping strategies.",
+      openChat: "Open Thematic Chat"
+    },
+    lifestyleChat: {
+      title: "Lifestyle and Practical Solutions",
+      description: "Share tips for diet, exercise, daily routines, and practical life management.",
+      openChat: "Open Thematic Chat"
+    },
+    consultationsChat: {
+      title: "Preparation for Consultations",
+      description: "Prepare for doctor visits, share experiences, and discuss medical appointments.",
+      openChat: "Open Thematic Chat"
+    },
+    
+    // Legacy fields for compatibility
     discussionRooms: "Discussion Rooms",
     communityGuidelines: "Community Guidelines",
     newMessage: "New Message",

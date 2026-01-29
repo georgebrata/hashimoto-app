@@ -5,7 +5,7 @@ export const ro: TranslationKeys = {
     diseaseInfo: "Dl. Hashimoto",
     dailyTips: "Sfaturi Zilnice",
     tracking: "Datele Mele",
-    community: "Comunitate"
+    community: "Chat"
   },
   
   common: {
@@ -111,8 +111,81 @@ export const ro: TranslationKeys = {
   },
   
   tracking: {
-    title: "Tabloul Meu de Sănătate",
+    title: "Grafice & Monitorizare",
     subtitle: "Urmărește-ți progresul și vizualizează-ți călătoria de sănătate",
+    
+    // Personal Data Section
+    personalData: {
+      title: "Date Personale",
+      userProfile: "Profil Utilizator",
+      profileHeader: "Header Profil",
+      personalInfo: "Informații Personale"
+    },
+    
+    // Daily Routines Section
+    dailyRoutines: {
+      title: "Rutine Zilnice",
+      sleep: {
+        title: "Ore de Somn",
+        dailyInput: "Input Zilnic",
+        sleepChart: "Grafice Somn",
+        optimalRange: "Interval Optim"
+      },
+      medication: {
+        title: "Administrare Medicație",
+        confirmation: "Confirmare Administrare",
+        medicationChart: "Grafice Administrare",
+        timeAlerts: "Ore / Atenționări"
+      },
+      physicalActivity: {
+        title: "Activitate Fizică",
+        activeDays: "Zile cu Activitate",
+        activityChart: "Grafice",
+        missingReminder: "Reminder dacă Lipsește"
+      },
+      nutrition: {
+        title: "Alimentație",
+        dailyMeals: "Liste Mese pe Zi",
+        nutritionCard: "Card Alimentar",
+        dietType: "Tip Alimentație",
+        intolerances: "Intoleranțe"
+      },
+      stress: {
+        title: "Nivel de Stres",
+        score: "Scor (1-10)",
+        stressChart: "Grafic Stres",
+        highAlert: "Evidențiere Roșie dacă e Ridicat"
+      },
+      energy: {
+        title: "Nivel de Energie",
+        score: "Scor (1-10)",
+        energyChart: "Grafic Energie"
+      }
+    },
+    
+    // Medical Data Section
+    medicalData: {
+      title: "Date Medicale",
+      hormonalAnalysis: {
+        title: "Analize Hormonale",
+        evolutionChart: "Grafice Evoluție"
+      },
+      antibodies: {
+        title: "Anticorpi",
+        antibodyChart: "Grafice"
+      },
+      thyroidUltrasound: {
+        title: "Ecografie Tiroidă",
+        recommendations: "Recomandări"
+      },
+      doctorVisit: {
+        title: "Vizită Medic",
+        reminder: "Reminder",
+        recommendations: "Recomandări"
+      }
+    },
+    
+    // Legacy fields for compatibility
     medicationAdherence: "Aderența la Medicație",
     avgSleep: "Somn Mediu",
     avgEnergyLevel: "Nivel Mediu de Energie",
@@ -139,12 +212,83 @@ export const ro: TranslationKeys = {
     weight: "Greutate",
     diagnosisDate: "Data Diagnosticului",
     currentMedication: "Medicația Actuală",
-    treatingPhysician: "Medicul Curant"
+    treatingPhysician: "Medicul Curant",
+    
+    // Additional localization keys
+    years: "ani",
+    averageLast7Days: "Medie ultimele 7 zile",
+    adherenceLast30Days: "Aderență ultimele 30 zile",
+    status: "Status",
+    excellent: "Excelent",
+    needsAttention: "Necesită atenție",
+    setMedicationAlarm: "Setați o alarmă",
+    dailyAverage: "Medie zilnică",
+    activeDays7Days: "Zile active (7 zile)",
+    missingActivity3Days: "Lipsă activitate 3 zile",
+    noData: "Nu sunt date",
+    mealMonitoring: "Monitorizare mese",
+    breakfast: "Mic dejun",
+    lunch: "Prânz",
+    dinner: "Cină",
+    averageStressLevel: "Nivel mediu stres",
+    highStressLevel: "Nivel ridicat de stres",
+    averageEnergyLevel: "Nivel mediu energie",
+    goodLevel: "Nivel bun",
+    moderateLevel: "Nivel moderat",
+    lowLevel: "Nivel scăzut",
+    completeProfileToStart: "Completați profilul pentru a începe monitorizarea",
+    completeProfile: "Completează Profilul",
+    addAnalyses: "Adaugă Analize",
+    antiTPO: "Anti-TPO",
+    antiTG: "Anti-TG",
+    lastMeasurement: "Ultima măsurătoare",
+    normal: "Normal",
+    lastUltrasound: "Ultima ecografie",
+    thyroidDescription: "Tiroidă cu ecogenitate scăzută, noduli multipli sub 1cm",
+    nextAppointment: "Următoarea programare",
+    inTwoWeeks: "În 2 săptămâni",
+    doctor: "Dr.",
+    routineCheckup: "Control de rutină + analize hormonale",
+    bringSymptomJournal: "Aduceți jurnalul de simptome",
+    currentMedicationsList: "Lista medicamentelor curente",
+    doseAdjustmentQuestions: "Întrebări despre ajustarea dozei",
+    scheduleConsultation: "Programează Consultație",
+    antiInflammatory: "Anti-inflammatory",
+    mediterranean: "Mediterranean",
+    regular: "Regular",
+    other: "Other",
+    additionalNotesPlaceholder: "Orice notițe suplimentare despre acest test",
+    minNormal: "Min Normal",
+    maxNormal: "Max Normal"
   },
   
   social: {
-    title: "Suport Comunitar",
-    subtitle: "Conectează-te cu alții pe călătorii similare. Împărtășește experiențe, găsește suport și descoperă că nu ești singur în gestionarea Hashimoto.",
+    title: "Chat",
+    subtitle: "Conectează-te cu alții prin discuții tematice și experiențe comune.",
+    
+    // Accordion sections
+    generalChat: {
+      title: "Chat General",
+      description: "Împărtășește-ți călătoria personală și conectează-te cu alții care înțeleg prin ce treci.",
+      openChat: "Deschide Chat de Grup"
+    },
+    symptomsChat: {
+      title: "Simptome și Diferențiere",
+      description: "Discută simptome specifice, cum să le recunoști și împărtășește strategii de gestionare.",
+      openChat: "Deschide Chat Tematic"
+    },
+    lifestyleChat: {
+      title: "Stil de Viață și Soluții Practice",
+      description: "Împărtășește sfaturi pentru dietă, exerciții, rutine zilnice și gestionarea practică a vieții.",
+      openChat: "Deschide Chat Tematic"
+    },
+    consultationsChat: {
+      title: "Pregătirea pentru Consultații",
+      description: "Pregătește-te pentru vizitele la doctor, împărtășește experiențe și discută programările medicale.",
+      openChat: "Deschide Chat Tematic"
+    },
+    
+    // Legacy fields for compatibility
     discussionRooms: "Camere de Discuții",
     communityGuidelines: "Ghidul Comunității",
     newMessage: "Mesaj Nou",
