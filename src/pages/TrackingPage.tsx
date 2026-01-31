@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  LineChart, 
-  Line, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
   ReferenceLine
 } from 'recharts';
@@ -13,12 +13,12 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Modal } from '../components/ui/Modal';
-import { 
-  Plus, 
-  TrendingUp, 
-  Calendar, 
-  Activity, 
-  Moon, 
+import {
+  Plus,
+  TrendingUp,
+  Calendar,
+  Activity,
+  Moon,
   Pill,
   Download,
   User,
@@ -58,7 +58,7 @@ export const TrackingPage: React.FC = () => {
     physicalActivityMinutes: 30,
     dietType: 'anti-inflammatory',
     problematicFoods: [] as string[],
-    energyLevel: 3,
+    energyLevel: 5,
     stressLevel: 3,
     notes: ''
   });
@@ -82,8 +82,8 @@ export const TrackingPage: React.FC = () => {
   }, []);
 
   const toggleSection = (sectionId: string) => {
-    setExpandedSections(prev => 
-      prev.includes(sectionId) 
+    setExpandedSections(prev =>
+      prev.includes(sectionId)
         ? prev.filter(id => id !== sectionId)
         : [...prev, sectionId]
     );
@@ -119,7 +119,7 @@ export const TrackingPage: React.FC = () => {
         ft3: parseFloat(medicalForm.ft3),
         notes: medicalForm.notes
       });
-      
+
       if (success) {
         setMedicalData(dataService.getMedicalData());
         setShowAddMedical(false);
@@ -160,14 +160,14 @@ export const TrackingPage: React.FC = () => {
 
   // Calculate adherence stats
   const last30Days = dailyTracking.slice(0, 30);
-  const medicationAdherence = last30Days.length > 0 
+  const medicationAdherence = last30Days.length > 0
     ? Math.round((last30Days.filter(d => d.medicationTaken).length / last30Days.length) * 100)
     : 0;
-  
+
   const avgSleep = last30Days.length > 0
     ? (last30Days.reduce((sum, d) => sum + d.sleepHours, 0) / last30Days.length).toFixed(1)
     : '0';
-  
+
   const avgEnergy = last30Days.length > 0
     ? (last30Days.reduce((sum, d) => sum + d.energyLevel, 0) / last30Days.length).toFixed(1)
     : '0';
@@ -185,15 +185,15 @@ export const TrackingPage: React.FC = () => {
           </p>
         </div>
         <div className="flex gap-3">
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             onClick={() => setShowUserProfile(true)}
             leftIcon={<User className="h-4 w-4" />}
           >
             {t.common.profile}
           </Button>
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             onClick={exportData}
             leftIcon={<Download className="h-4 w-4" />}
           >
@@ -218,7 +218,7 @@ export const TrackingPage: React.FC = () => {
             <ChevronRight className="h-6 w-6 text-gray-500" />
           )}
         </button>
-        
+
         {isExpanded('personal-data') && (
           <div className="mt-6">
             {user ? (
@@ -286,7 +286,7 @@ export const TrackingPage: React.FC = () => {
             <ChevronRight className="h-6 w-6 text-gray-500" />
           )}
         </button>
-        
+
         {isExpanded('daily-routines') && (
           <div className="mt-6">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -306,12 +306,11 @@ export const TrackingPage: React.FC = () => {
                     <span className="font-medium text-green-600">7-9h</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div 
-                      className={`h-2 rounded-full ${
-                        parseFloat(avgSleep) >= 7 && parseFloat(avgSleep) <= 9 
-                          ? 'bg-green-500' 
+                    <div
+                      className={`h-2 rounded-full ${parseFloat(avgSleep) >= 7 && parseFloat(avgSleep) <= 9
+                          ? 'bg-green-500'
                           : 'bg-yellow-500'
-                      }`}
+                        }`}
                       style={{ width: `${Math.min((parseFloat(avgSleep) / 12) * 100, 100)}%` }}
                     />
                   </div>
@@ -352,7 +351,7 @@ export const TrackingPage: React.FC = () => {
                 </div>
                 <div className="text-center mb-4">
                   <div className="text-3xl font-bold text-green-600">
-                    {last30Days.length > 0 
+                    {last30Days.length > 0
                       ? Math.round(last30Days.reduce((sum, d) => sum + d.physicalActivityMinutes, 0) / last30Days.length)
                       : 0}min
                   </div>
@@ -420,12 +419,11 @@ export const TrackingPage: React.FC = () => {
                   <h3 className="text-lg font-semibold text-gray-900">{t.tracking.dailyRoutines.stress.title}</h3>
                 </div>
                 <div className="text-center mb-4">
-                  <div className={`text-3xl font-bold ${
-                    last30Days.length > 0 && (last30Days.reduce((sum, d) => sum + d.stressLevel, 0) / last30Days.length) > 7
-                      ? 'text-red-600' 
+                  <div className={`text-3xl font-bold ${last30Days.length > 0 && (last30Days.reduce((sum, d) => sum + d.stressLevel, 0) / last30Days.length) > 7
+                      ? 'text-red-600'
                       : 'text-yellow-600'
-                  }`}>
-                    {last30Days.length > 0 
+                    }`}>
+                    {last30Days.length > 0
                       ? (last30Days.reduce((sum, d) => sum + d.stressLevel, 0) / last30Days.length).toFixed(1)
                       : '0'}/10
                   </div>
@@ -453,24 +451,23 @@ export const TrackingPage: React.FC = () => {
                 </div>
                 <div className="space-y-2">
                   <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div 
-                      className={`h-2 rounded-full ${
-                        parseFloat(avgEnergy) >= 6 ? 'bg-green-500' : 
-                        parseFloat(avgEnergy) >= 4 ? 'bg-yellow-500' : 'bg-red-500'
-                      }`}
+                    <div
+                      className={`h-2 rounded-full ${parseFloat(avgEnergy) >= 6 ? 'bg-green-500' :
+                          parseFloat(avgEnergy) >= 4 ? 'bg-yellow-500' : 'bg-red-500'
+                        }`}
                       style={{ width: `${(parseFloat(avgEnergy) / 10) * 100}%` }}
                     />
                   </div>
                   <div className="text-xs text-gray-500 text-center">
-                    {parseFloat(avgEnergy) >= 6 ? t.tracking.goodLevel : 
-                     parseFloat(avgEnergy) >= 4 ? t.tracking.moderateLevel : t.tracking.lowLevel}
+                    {parseFloat(avgEnergy) >= 6 ? t.tracking.goodLevel :
+                      parseFloat(avgEnergy) >= 4 ? t.tracking.moderateLevel : t.tracking.lowLevel}
                   </div>
                 </div>
               </Card>
             </div>
 
             <div className="mt-6 flex justify-center">
-              <Button 
+              <Button
                 variant="primary"
                 onClick={() => setShowAddTracking(true)}
                 leftIcon={<Plus className="h-4 w-4" />}
@@ -498,7 +495,7 @@ export const TrackingPage: React.FC = () => {
             <ChevronRight className="h-6 w-6 text-gray-500" />
           )}
         </button>
-        
+
         {isExpanded('medical-data') && (
           <div className="mt-6">
             <div className="grid md:grid-cols-2 gap-6">
@@ -508,7 +505,7 @@ export const TrackingPage: React.FC = () => {
                   <TrendingUp className="h-6 w-6 text-blue-500 mr-2" />
                   <h3 className="text-lg font-semibold text-gray-900">{t.tracking.medicalData.hormonalAnalysis.title}</h3>
                 </div>
-                
+
                 <div className="flex gap-2 mb-4">
                   {(['tsh', 'ft4', 'ft3'] as const).map((metric) => (
                     <Button
@@ -521,7 +518,7 @@ export const TrackingPage: React.FC = () => {
                     </Button>
                   ))}
                 </div>
-                
+
                 {chartData.length > 0 ? (
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
@@ -530,22 +527,22 @@ export const TrackingPage: React.FC = () => {
                         <XAxis dataKey="date" />
                         <YAxis />
                         <Tooltip />
-                        <ReferenceLine 
-                          y={medicalNormalRanges[selectedMetric].min} 
-                          stroke="#22c55e" 
+                        <ReferenceLine
+                          y={medicalNormalRanges[selectedMetric].min}
+                          stroke="#22c55e"
                           strokeDasharray="5 5"
                           label={t.tracking.minNormal}
                         />
-                        <ReferenceLine 
-                          y={medicalNormalRanges[selectedMetric].max} 
-                          stroke="#22c55e" 
+                        <ReferenceLine
+                          y={medicalNormalRanges[selectedMetric].max}
+                          stroke="#22c55e"
                           strokeDasharray="5 5"
                           label={t.tracking.maxNormal}
                         />
-                        <Line 
-                          type="monotone" 
-                          dataKey="value" 
-                          stroke="#3b82f6" 
+                        <Line
+                          type="monotone"
+                          dataKey="value"
+                          stroke="#3b82f6"
                           strokeWidth={2}
                           dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
                         />
@@ -569,7 +566,7 @@ export const TrackingPage: React.FC = () => {
                   <Heart className="h-6 w-6 text-purple-500 mr-2" />
                   <h3 className="text-lg font-semibold text-gray-900">{t.tracking.medicalData.antibodies.title}</h3>
                 </div>
-                
+
                 <div className="space-y-4">
                   <div className="bg-purple-50 p-4 rounded-lg">
                     <div className="flex justify-between items-center mb-2">
@@ -581,7 +578,7 @@ export const TrackingPage: React.FC = () => {
                     </div>
                     <div className="text-xs text-gray-500">{t.tracking.normal}: &lt; 34 IU/mL</div>
                   </div>
-                  
+
                   <div className="bg-purple-50 p-4 rounded-lg">
                     <div className="flex justify-between items-center mb-2">
                       <span className="text-sm font-medium text-gray-700">{t.tracking.antiTG}</span>
@@ -601,7 +598,7 @@ export const TrackingPage: React.FC = () => {
                   <FileText className="h-6 w-6 text-green-500 mr-2" />
                   <h3 className="text-lg font-semibold text-gray-900">{t.tracking.medicalData.thyroidUltrasound.title}</h3>
                 </div>
-                
+
                 <div className="space-y-4">
                   <div className="bg-green-50 p-4 rounded-lg">
                     <div className="flex justify-between items-center mb-2">
@@ -629,7 +626,7 @@ export const TrackingPage: React.FC = () => {
                   <Clock className="h-6 w-6 text-orange-500 mr-2" />
                   <h3 className="text-lg font-semibold text-gray-900">{t.tracking.medicalData.doctorVisit.title}</h3>
                 </div>
-                
+
                 <div className="space-y-4">
                   <div className="bg-orange-50 p-4 rounded-lg">
                     <div className="flex justify-between items-center mb-2">
@@ -642,7 +639,7 @@ export const TrackingPage: React.FC = () => {
                     <div className="text-sm text-gray-600 mb-3">
                       {t.tracking.routineCheckup}
                     </div>
-                    
+
                     <div className="bg-white p-3 rounded border-l-4 border-orange-500">
                       <h4 className="text-sm font-medium text-gray-900 mb-1">{t.tracking.medicalData.doctorVisit.recommendations}</h4>
                       <ul className="text-xs text-gray-600 space-y-1">
@@ -652,27 +649,27 @@ export const TrackingPage: React.FC = () => {
                       </ul>
                     </div>
                   </div>
-                  
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="w-full"
-                    leftIcon={<Calendar className="h-4 w-4" />}
-                  >
-                    {t.tracking.scheduleConsultation}
-                  </Button>
+
                 </div>
               </Card>
             </div>
 
             <div className="mt-6 flex gap-4 justify-center">
-              <Button 
+              <Button
+                variant="outline"
+                size="sm"
+                leftIcon={<Calendar className="h-4 w-4" />}
+              >
+                {t.tracking.scheduleConsultation}
+              </Button>
+              <Button
                 variant="primary"
                 onClick={() => setShowAddMedical(true)}
                 leftIcon={<Plus className="h-4 w-4" />}
               >
                 {t.tracking.addMedicalData}
               </Button>
+
             </div>
           </div>
         )}
@@ -693,7 +690,7 @@ export const TrackingPage: React.FC = () => {
             value={trackingForm.date}
             onChange={(e) => setTrackingForm(prev => ({ ...prev, date: e.target.value }))}
           />
-          
+
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -720,7 +717,7 @@ export const TrackingPage: React.FC = () => {
                 </label>
               </div>
             </div>
-            
+
             <Input
               type="number"
               label={t.tracking.sleepHours}
@@ -731,7 +728,7 @@ export const TrackingPage: React.FC = () => {
               step="0.5"
             />
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-6">
             <Input
               type="number"
@@ -740,7 +737,7 @@ export const TrackingPage: React.FC = () => {
               onChange={(e) => setTrackingForm(prev => ({ ...prev, physicalActivityMinutes: parseInt(e.target.value) || 0 }))}
               min="0"
             />
-            
+
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 {t.tracking.dietType}
@@ -757,7 +754,7 @@ export const TrackingPage: React.FC = () => {
               </select>
             </div>
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -775,7 +772,7 @@ export const TrackingPage: React.FC = () => {
                 {trackingForm.energyLevel}/5
               </div>
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 {t.tracking.stressLevel}
@@ -793,14 +790,14 @@ export const TrackingPage: React.FC = () => {
               </div>
             </div>
           </div>
-          
+
           <Input
             label={`${t.tracking.notes} (${t.common.optional})`}
             value={trackingForm.notes}
             onChange={(e) => setTrackingForm(prev => ({ ...prev, notes: e.target.value }))}
             placeholder="How are you feeling today?"
           />
-          
+
           <div className="flex justify-end gap-4">
             <Button variant="outline" onClick={() => setShowAddTracking(false)}>
               {t.common.cancel}
@@ -826,7 +823,7 @@ export const TrackingPage: React.FC = () => {
             value={medicalForm.date}
             onChange={(e) => setMedicalForm(prev => ({ ...prev, date: e.target.value }))}
           />
-          
+
           <div className="grid gap-4">
             <Input
               type="number"
@@ -836,7 +833,7 @@ export const TrackingPage: React.FC = () => {
               step="0.01"
               helperText={`${t.tracking.normalRange}: 0.4 - 4.0 mIU/L`}
             />
-            
+
             <Input
               type="number"
               label="Free T4 (ng/dL)"
@@ -845,7 +842,7 @@ export const TrackingPage: React.FC = () => {
               step="0.01"
               helperText={`${t.tracking.normalRange}: 0.8 - 1.8 ng/dL`}
             />
-            
+
             <Input
               type="number"
               label="Free T3 (pg/mL)"
@@ -855,20 +852,20 @@ export const TrackingPage: React.FC = () => {
               helperText={`${t.tracking.normalRange}: 2.3 - 4.2 pg/mL`}
             />
           </div>
-          
+
           <Input
             label={`${t.tracking.notes} (${t.common.optional})`}
             value={medicalForm.notes}
             onChange={(e) => setMedicalForm(prev => ({ ...prev, notes: e.target.value }))}
             placeholder={t.tracking.additionalNotesPlaceholder}
           />
-          
+
           <div className="flex justify-end gap-4">
             <Button variant="outline" onClick={() => setShowAddMedical(false)}>
               {t.common.cancel}
             </Button>
-            <Button 
-              variant="primary" 
+            <Button
+              variant="primary"
               onClick={handleAddMedical}
               disabled={!medicalForm.tsh || !medicalForm.ft4 || !medicalForm.ft3}
             >

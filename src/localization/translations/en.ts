@@ -1,6 +1,11 @@
 import { TranslationKeys } from '../../types/localization';
 
 export const en: TranslationKeys = {
+  app: {
+    name: "A Better Life with Hashimoto",
+    shortName: "Hashimoto Helper"
+  },
+  
   nav: {
     diseaseInfo: "Mr. Hashimoto",
     dailyTips: "Daily Tips",

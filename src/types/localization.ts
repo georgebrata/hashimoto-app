@@ -8,6 +8,12 @@ export interface LanguageOption {
 }
 
 export interface TranslationKeys {
+  // App
+  app: {
+    name: string;
+    shortName: string;
+  };
+  
   // Navigation
   nav: {
     diseaseInfo: string;

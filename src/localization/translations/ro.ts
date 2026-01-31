@@ -1,10 +1,15 @@
 import { TranslationKeys } from '../../types/localization';
 
 export const ro: TranslationKeys = {
+  app: {
+    name: "O viață mai bună cu Hashimoto",
+    shortName: "Hashimoto Helper"
+  },
+  
   nav: {
-    diseaseInfo: "Dl. Hashimoto",
-    dailyTips: "Sfaturi Zilnice",
-    tracking: "Datele Mele",
+    diseaseInfo: "Informații despre boală",
+    dailyTips: "Tips-uri zilnice pentru Tine",
+    tracking: "Grafice și Date personale",
     community: "Chat"
   },
   
@@ -36,22 +41,22 @@ export const ro: TranslationKeys = {
   },
   
   diseaseInfo: {
-    title: "Dl. Hashimoto",
-    subtitle: "Înțelegerea afecțiunii dl. Hashimoto: Un ghid complet pentru tiroidita Hashimoto, prezentat într-un mod prietenos și accesibil pentru a reduce anxietatea și a-ți împuternici călătoria.",
+    title: "Informații despre boală",
+    subtitle: "Să îl cunoaștem pe dl. Hashimoto",
     whoIsHashimoto: "Cine este dl. Hashimoto?",
     howManifests: "Cum se manifestă dl. Hashimoto?",
-    whatLikes: "Ce îi place domnului Hashimoto?",
+    whatLikes: "Ce îi place dl. Hashimoto?",
     readyToTakeControl: "Gata să Preiei Controlul?",
-    exploreDaily: "Explorează Sfaturile Zilnice",
-    startTracking: "Începe Monitorizarea"
+    exploreDaily: "Explorează Tips-uri zilnice",
+    startTracking: "Vezi Grafice și Date personale"
   },
   
   dailyTips: {
-    title: "Sfaturi Zilnice Pentru Tine",
-    subtitle: "Idei practice pentru a-ți îmbunătăți calitatea vieții cu afecțiunea Hashimoto.",
+    title: "Tips-uri zilnice pentru Tine",
+    subtitle: "Am înțeles deja că, odată ce am dobândit această afecțiune, va trebui să trăim alături de ea, ne va fi companion pe viață. Dacă ne împrietenim și acceptăm că dl. Hashimoto e capricios, avem câteva metode de a-l îmblânzi și de a face totul mai ușor și mai plăcut. Literatura de specialitate ne dă câteva direcții care, aplicate, vor ajuta la scăderea simptomelor. Iată câteva dintre acestea:",
     stressManagement: {
-      title: "Sfaturi pentru gestionarea stresului",
-      description: "Stresul poate agrava simptomele Hashimoto prin declanșarea inflamației și perturbarea echilibrului hormonal. Iată câteva strategii eficiente pentru gestionarea stresului zilnic:",
+      title: "Tipsuri pentru Managementul stresului",
+      description: "Stresul face ca simptomele sa fie mai severe. Asadar, un principiu de viata al persoanelor cu aceasta afectiune trebuie sa fie : “de cate ori observ ca nivelul de stress a crescut, am cateva metode de a-l scadea”. Iata 5 metode simple:",
       relaxationTechniques: "Tehnici de relaxare",
       timeManagement: "Managementul timpului",
       socialSupport: "Suport social",
@@ -111,7 +116,7 @@ export const ro: TranslationKeys = {
   },
   
   tracking: {
-    title: "Grafice & Monitorizare",
+    title: "Grafice și Date personale",
     subtitle: "Urmărește-ți progresul și vizualizează-ți călătoria de sănătate",
     
     // Personal Data Section

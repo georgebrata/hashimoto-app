@@ -74,7 +74,7 @@ export const Navigation: React.FC<NavigationProps> = ({ isOpen, onToggle }) => {
 
       {/* Navigation sidebar */}
       <nav className={`
-        fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-40
+        fixed top-0 left-0 h-full w-80 bg-white shadow-lg z-40
         transform transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         md:translate-x-0 md:static md:h-auto md:w-full md:shadow-none
@@ -119,8 +119,8 @@ export const Navigation: React.FC<NavigationProps> = ({ isOpen, onToggle }) => {
                 </text>
               </svg>
               
-              <h1 className="text-2xl font-bold text-gray-900 md:text-xl">
-                Hashimoto
+              <h1 className="text-sm font-bold text-gray-900 md:text-sm">
+                O viață mai bună cu Hashimoto
               </h1>
             </div>
             

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
@@ -21,6 +22,7 @@ import { Exercise, Recipe } from '../types';
 
 export const DailyTipsPage: React.FC = () => {
   const { t } = useLocalization();
+  const [searchParams] = useSearchParams();
   const [exercises] = useState<Exercise[]>(() => dataService.getExercises());
   const [recipes] = useState<Recipe[]>(() => dataService.getRecipes());
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
@@ -86,6 +88,14 @@ export const DailyTipsPage: React.FC = () => {
     
     return () => clearInterval(breathingInterval);
   }, [isExerciseActive, selectedExercise, breathingPhase]);
+
+  // Handle URL parameters to open specific sections
+  useEffect(() => {
+    const section = searchParams.get('section');
+    if (section && !expandedSections.includes(section)) {
+      setExpandedSections(prev => [...prev, section]);
+    }
+  }, [searchParams, expandedSections]);
 
   const startExercise = (exercise: Exercise) => {
     setSelectedExercise(exercise);
@@ -183,49 +193,166 @@ export const DailyTipsPage: React.FC = () => {
               {t.dailyTips.stressManagement.description}
             </p>
             
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-blue-900 mb-3">{t.dailyTips.stressManagement.relaxationTechniques}</h3>
-                <ul className="text-blue-800 text-sm space-y-2">
-                  <li>• Respirația profundă (4-7-8)</li>
-                  <li>• Meditația mindfulness (5-10 minute zilnic)</li>
-                  <li>• Relaxarea musculară progresivă</li>
-                  <li>• Yoga sau stretching ușor</li>
-                  <li>• Ascultarea muzicii liniștitoare</li>
-                </ul>
+            <div className="space-y-6">
+              {/* Technique 1: 4-1-4-1 Breathing */}
+              <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-semibold mr-3">
+                    1
+                  </div>
+                  <h3 className="font-semibold text-blue-900 text-lg">Respirație în 4-1-4-1</h3>
+                </div>
+                <div className="text-blue-800 space-y-3">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div className="text-center p-3 bg-blue-100 rounded-lg">
+                      <div className="font-medium">Inspiră</div>
+                      <div className="text-2xl font-bold text-blue-600">4s</div>
+                    </div>
+                    <div className="text-center p-3 bg-blue-100 rounded-lg">
+                      <div className="font-medium">Ține</div>
+                      <div className="text-2xl font-bold text-blue-600">1s</div>
+                    </div>
+                    <div className="text-center p-3 bg-blue-100 rounded-lg">
+                      <div className="font-medium">Expiră</div>
+                      <div className="text-2xl font-bold text-blue-600">4s</div>
+                    </div>
+                    <div className="text-center p-3 bg-blue-100 rounded-lg">
+                      <div className="font-medium">Pauză</div>
+                      <div className="text-2xl font-bold text-blue-600">1s</div>
+                    </div>
+                  </div>
+                  <p className="text-sm italic">Fă acest exercițiu 2-3 minute și vei vedea că relaxarea apare.</p>
+                </div>
               </div>
-              
-              <div className="bg-green-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-green-900 mb-3">{t.dailyTips.stressManagement.timeManagement}</h3>
-                <ul className="text-green-800 text-sm space-y-2">
-                  <li>• Prioritizează sarcinile importante</li>
-                  <li>• Învață să spui "nu" când este necesar</li>
-                  <li>• Fă pauze regulate în timpul zilei</li>
-                  <li>• Planifică timp pentru activități plăcute</li>
-                  <li>• Evită multitasking-ul excesiv</li>
-                </ul>
+
+              {/* Technique 2: 5-4-3-2-1 Grounding */}
+              <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-semibold mr-3">
+                    2
+                  </div>
+                  <h3 className="font-semibold text-green-900 text-lg">Tehnica 5-4-3-2-1 (ancorare)</h3>
+                </div>
+                <div className="text-green-800 space-y-3">
+                  <p className="font-medium mb-3">Numește:</p>
+                  <div className="grid gap-2">
+                    <div className="flex items-center p-2 bg-green-100 rounded-lg">
+                      <span className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">5</span>
+                      <span>lucruri pe care le vezi</span>
+                    </div>
+                    <div className="flex items-center p-2 bg-green-100 rounded-lg">
+                      <span className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">4</span>
+                      <span>pe care le simți (atingi)</span>
+                    </div>
+                    <div className="flex items-center p-2 bg-green-100 rounded-lg">
+                      <span className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">3</span>
+                      <span>pe care le auzi</span>
+                    </div>
+                    <div className="flex items-center p-2 bg-green-100 rounded-lg">
+                      <span className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">2</span>
+                      <span>pe care le miroși</span>
+                    </div>
+                    <div className="flex items-center p-2 bg-green-100 rounded-lg">
+                      <span className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">1</span>
+                      <span>pe care îl guști</span>
+                    </div>
+                  </div>
+                  <p className="text-sm italic bg-green-100 p-3 rounded-lg">Ajută mult când ești copleșit.</p>
+                </div>
               </div>
-              
-              <div className="bg-purple-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-purple-900 mb-3">{t.dailyTips.stressManagement.socialSupport}</h3>
-                <ul className="text-purple-800 text-sm space-y-2">
-                  <li>• Vorbește cu prietenii și familia</li>
-                  <li>• Alătură-te unui grup de suport</li>
-                  <li>• Consideră terapia sau consilierea</li>
-                  <li>• Participă la activități comunitare</li>
-                  <li>• Nu te izola când te simți copleșit</li>
-                </ul>
+
+              {/* Technique 3: Progressive Muscle Relaxation */}
+              <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-semibold mr-3">
+                    3
+                  </div>
+                  <h3 className="font-semibold text-purple-900 text-lg">Încordare și relaxare musculară</h3>
+                </div>
+                <div className="text-purple-800 space-y-3">
+                  <div className="flex items-center justify-between bg-purple-100 p-4 rounded-lg">
+                    <div className="flex items-center">
+                      <div className="w-12 h-12 bg-purple-200 rounded-full flex items-center justify-center mr-3">
+                        <span className="text-purple-700 font-bold">💪</span>
+                      </div>
+                      <div>
+                        <div className="font-medium">Încordează mușchii</div>
+                        <div className="text-sm">(pumni, umeri)</div>
+                      </div>
+                    </div>
+                    <div className="text-2xl font-bold text-purple-600">5s</div>
+                  </div>
+                  <div className="flex items-center justify-between bg-purple-100 p-4 rounded-lg">
+                    <div className="flex items-center">
+                      <div className="w-12 h-12 bg-purple-200 rounded-full flex items-center justify-center mr-3">
+                        <span className="text-purple-700 font-bold">😌</span>
+                      </div>
+                      <div>
+                        <div className="font-medium">Relaxează</div>
+                        <div className="text-sm">complet</div>
+                      </div>
+                    </div>
+                    <div className="text-2xl font-bold text-purple-600">10s</div>
+                  </div>
+                  <p className="text-sm italic text-center">Repetă de 3 ori</p>
+                </div>
               </div>
-              
-              <div className="bg-yellow-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-yellow-900 mb-3">{t.dailyTips.stressManagement.antiStressActivities}</h3>
-                <ul className="text-yellow-800 text-sm space-y-2">
-                  <li>• Plimbări în natură</li>
-                  <li>• Cititul pentru plăcere</li>
-                  <li>• Hobby-uri creative (pictură, tricotaj)</li>
-                  <li>• Grădinăritul</li>
-                  <li>• Băi calde cu săruri Epsom</li>
-                </ul>
+
+              {/* Technique 4: Movement Break */}
+              <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-semibold mr-3">
+                    4
+                  </div>
+                  <h3 className="font-semibold text-orange-900 text-lg">Pauză de mișcare</h3>
+                </div>
+                <div className="text-orange-800 space-y-3">
+                  <div className="grid md:grid-cols-3 gap-3">
+                    <div className="text-center p-3 bg-orange-100 rounded-lg">
+                      <div className="text-2xl mb-2">🧍</div>
+                      <div className="font-medium">Ridică-te</div>
+                    </div>
+                    <div className="text-center p-3 bg-orange-100 rounded-lg">
+                      <div className="text-2xl mb-2">🤸</div>
+                      <div className="font-medium">Întinde-te</div>
+                    </div>
+                    <div className="text-center p-3 bg-orange-100 rounded-lg">
+                      <div className="text-2xl mb-2">🚶</div>
+                      <div className="font-medium">Mergi</div>
+                    </div>
+                  </div>
+                  <p className="text-sm italic text-center bg-orange-100 p-3 rounded-lg">
+                    1–2 minute. Chiar și mișcarea ușoară scade tensiunea.
+                  </p>
+                </div>
+              </div>
+
+              {/* Technique 5: Breathing + Calming Thoughts */}
+              <div className="bg-indigo-50 p-6 rounded-lg border-l-4 border-indigo-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-indigo-500 text-white rounded-full flex items-center justify-center font-semibold mr-3">
+                    5
+                  </div>
+                  <h3 className="font-semibold text-indigo-900 text-lg">Respirație + gând calmant</h3>
+                </div>
+                <div className="text-indigo-800 space-y-4">
+                  <div className="bg-indigo-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-indigo-600 mr-2">🌬️ Inspiră lent</span>
+                    </div>
+                    <div className="italic font-medium text-indigo-700">
+                      "Sunt în siguranță."
+                    </div>
+                  </div>
+                  <div className="bg-indigo-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-indigo-600 mr-2">💨 Expiră</span>
+                    </div>
+                    <div className="italic font-medium text-indigo-700">
+                      "Tensiunea se duce."
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -255,60 +382,174 @@ export const DailyTipsPage: React.FC = () => {
               {t.dailyTips.sleepHygiene.description}
             </p>
             
-            <div className="bg-purple-50 p-6 rounded-lg">
-              <h3 className="font-semibold text-purple-900 mb-4">{t.dailyTips.sleepHygiene.bedtimeRoutine}</h3>
-              <div className="grid md:grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <span className="text-purple-600 font-semibold">1</span>
+            <div className="space-y-6">
+              {/* Introduction */}
+              <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400">
+                <p className="text-purple-800 leading-relaxed">
+                  Este esențială pentru odihnă. Știm că avem stări de oboseală mai puternice și, dacă nu gestionăm acest aspect, nu reușim să ne odihnim suficient. Dacă avem o igienă a somnului, aceasta are un rol protector în degradarea accelerată a sănătății.
+                </p>
+              </div>
+
+              {/* Small but Important Tips */}
+              <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <h3 className="font-semibold text-blue-900 text-lg mb-4">Sfaturi mici, dar importante</h3>
+                <div className="grid md:grid-cols-2 gap-3">
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">📝</span>
+                    <span className="text-blue-800 text-sm">Notează pe hârtie grijile sau planurile pentru a doua zi</span>
                   </div>
-                  <h4 className="font-medium text-purple-900 mb-2">{t.dailyTips.sleepHygiene.disconnect}</h4>
-                  <p className="text-purple-800 text-sm">
-                    Oprește ecranele, diminuează luminile, creează un mediu calm
-                  </p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <span className="text-purple-600 font-semibold">2</span>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">🤐</span>
+                    <span className="text-blue-800 text-sm">Evită discuțiile stresante seara</span>
                   </div>
-                  <h4 className="font-medium text-purple-900 mb-2">{t.dailyTips.sleepHygiene.relaxBody}</h4>
-                  <p className="text-purple-800 text-sm">
-                    Stretching ușor sau relaxare musculară progresivă
-                  </p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <span className="text-purple-600 font-semibold">3</span>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">☕</span>
+                    <span className="text-blue-800 text-sm">Evită cofeina cu cel puțin 6 ore înainte de somn</span>
                   </div>
-                  <h4 className="font-medium text-purple-900 mb-2">{t.dailyTips.sleepHygiene.calmMind}</h4>
-                  <p className="text-purple-800 text-sm">
-                    Respirație profundă, recunoștință sau meditație ușoară
-                  </p>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">🍽️</span>
+                    <span className="text-blue-800 text-sm">Nu mânca greu seara; alege gustări ușoare dacă ți-e foame</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">🍷</span>
+                    <span className="text-blue-800 text-sm">Limitează alcoolul – poate perturba somnul</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">🌙</span>
+                    <span className="text-blue-800 text-sm">Dormitorul să fie întunecat, liniștit și răcoros</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">🛏️</span>
+                    <span className="text-blue-800 text-sm">Folosește patul doar pentru somn și relaxare (nu telefon, TV)</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">📱</span>
+                    <span className="text-blue-800 text-sm">Reduce lumina albastră cu 1 oră înainte de culcare</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">⏰</span>
+                    <span className="text-blue-800 text-sm">Culcă-te și trezește-te la aceeași oră, inclusiv în weekend</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">😴</span>
+                    <span className="text-blue-800 text-sm">Evită somnul de zi mai lung de 20–30 de minute</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">🔄</span>
+                    <span className="text-blue-800 text-sm">Fă rutina în fiecare seară, chiar dacă nu ți-e somn</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">🌬️</span>
+                    <span className="text-blue-800 text-sm">Dacă te trezești noaptea, repetă doar respirația</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">💤</span>
+                    <span className="text-blue-800 text-sm">Nu forța somnul – lasă-l să vină</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-blue-900 mb-3">{t.dailyTips.sleepHygiene.sleepEnvironment}</h3>
-                <ul className="text-blue-800 text-sm space-y-2">
-                  <li>• Temperatura camerei: 18-20°C</li>
-                  <li>• Cameră întunecată (perdele blackout)</li>
-                  <li>• Liniște sau sunete albe</li>
-                  <li>• Saltea și perne confortabile</li>
-                  <li>• Fără dispozitive electronice în dormitor</li>
-                </ul>
-              </div>
-              
-              <div className="bg-green-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-green-900 mb-3">{t.dailyTips.sleepHygiene.healthyHabits}</h3>
-                <ul className="text-green-800 text-sm space-y-2">
-                  <li>• Program regulat de somn (inclusiv weekend)</li>
-                  <li>• Evită cofeina după ora 14:00</li>
-                  <li>• Cină ușoară cu 3 ore înainte de culcare</li>
-                  <li>• Expunere la lumină naturală dimineața</li>
-                  <li>• Evită somnul de zi după ora 15:00</li>
-                </ul>
+
+              {/* 15-Minute Sleep Routine */}
+              <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <h3 className="font-semibold text-green-900 text-lg mb-4">Rutina de 15 minute pentru somn</h3>
+                
+                {/* Minutes 0-5: Disconnect */}
+                <div className="mb-6 bg-green-100 p-4 rounded-lg">
+                  <div className="flex items-center mb-3">
+                    <div className="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center text-sm mr-3">
+                      5min
+                    </div>
+                    <h4 className="font-semibold text-green-900">Deconectare</h4>
+                  </div>
+                  <div className="text-green-800 space-y-2">
+                    <div className="flex items-center">
+                      <span className="text-green-600 mr-2">📱</span>
+                      <span className="text-sm">Oprește telefonul / ecranele sau pune-le pe „silent"</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-green-600 mr-2">💡</span>
+                      <span className="text-sm">Diminuează lumina din cameră</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-green-600 mr-2">💭</span>
+                      <span className="text-sm italic">Spune-ți: „Ziua s-a încheiat, acum e timp de odihnă."</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Minutes 5-10: Physical Relaxation */}
+                <div className="mb-6 bg-green-100 p-4 rounded-lg">
+                  <div className="flex items-center mb-3">
+                    <div className="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center text-sm mr-3">
+                      5min
+                    </div>
+                    <h4 className="font-semibold text-green-900">Relaxare fizică</h4>
+                  </div>
+                  <div className="text-green-800 space-y-2">
+                    <div className="flex items-center">
+                      <span className="text-green-600 mr-2">🚿</span>
+                      <span className="text-sm">Duș cald sau</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-green-600 mr-2">🤸</span>
+                      <span className="text-sm">Stretching ușor (gât, umeri, spate) sau</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-green-600 mr-2">💪</span>
+                      <span className="text-sm">Încordează și relaxează mușchii (cap → picioare)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Minutes 10-13: Calming Breathing */}
+                <div className="mb-6 bg-green-100 p-4 rounded-lg">
+                  <div className="flex items-center mb-3">
+                    <div className="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center text-sm mr-3">
+                      3min
+                    </div>
+                    <h4 className="font-semibold text-green-900">Respirație care calmează</h4>
+                  </div>
+                  <div className="grid grid-cols-3 gap-3 mb-3">
+                    <div className="text-center p-2 bg-white rounded-lg">
+                      <div className="text-green-600 font-medium">Inspiră</div>
+                      <div className="text-lg font-bold text-green-700">4s</div>
+                    </div>
+                    <div className="text-center p-2 bg-white rounded-lg">
+                      <div className="text-green-600 font-medium">Ține</div>
+                      <div className="text-lg font-bold text-green-700">1s</div>
+                    </div>
+                    <div className="text-center p-2 bg-white rounded-lg">
+                      <div className="text-green-600 font-medium">Expiră</div>
+                      <div className="text-lg font-bold text-green-700">4s</div>
+                    </div>
+                  </div>
+                  <p className="text-green-800 text-sm text-center">Repetă de 5–6 ori</p>
+                </div>
+
+                {/* Minutes 13-15: Mind Calming */}
+                <div className="bg-green-100 p-4 rounded-lg">
+                  <div className="flex items-center mb-3">
+                    <div className="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center mr-3 text-sm">
+                      2min
+                    </div>
+                    <h4 className="font-semibold text-green-900">Liniștirea minții</h4>
+                  </div>
+                  <div className="text-green-800 space-y-2">
+                    <div className="flex items-center">
+                      <span className="text-green-600 mr-2">📝</span>
+                      <span className="text-sm">Notează pe hârtie 1–2 lucruri pentru mâine</span>
+                    </div>
+                    <div className="flex items-start">
+                      <span className="text-green-600 mr-2">💭</span>
+                      <div className="text-sm">
+                        <div>Alege un gând calmant, de exemplu:</div>
+                        <div className="italic font-medium mt-1 p-2 bg-white rounded">
+                          „Sunt în siguranță. Corpul meu știe să se odihnească."
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -338,59 +579,122 @@ export const DailyTipsPage: React.FC = () => {
               {t.dailyTips.regularMovement.description}
             </p>
             
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-green-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-green-900 mb-3">{t.dailyTips.regularMovement.beginners}</h3>
-                <ul className="text-green-800 text-sm space-y-2">
-                  <li>• Plimbări de 20-30 minute zilnic</li>
-                  <li>• Yoga pentru începători</li>
-                  <li>• Înot ușor</li>
-                  <li>• Ciclism recreativ</li>
-                  <li>• Exerciții cu greutatea corpului</li>
-                  <li>• Dans sau zumba</li>
-                </ul>
+            <div className="space-y-6">
+              {/* Introduction */}
+              <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400">
+                <p className="text-green-800 leading-relaxed font-medium text-center">
+                  Ideea este <i>puțin, constant și fără durere.</i>
+                </p>
               </div>
-              
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-blue-900 mb-3">{t.dailyTips.regularMovement.adults}</h3>
-                <ul className="text-blue-800 text-sm space-y-2">
-                  <li>• Mers rapid sau nordic walking</li>
-                  <li>• Pilates adaptat</li>
-                  <li>• Aqua aerobic</li>
-                  <li>• Grădinărit activ</li>
-                  <li>• Tai chi sau qigong</li>
-                  <li>• Antrenament cu rezistență ușoară</li>
-                </ul>
+
+              {/* General Guidelines */}
+              <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <h3 className="font-semibold text-blue-900 text-lg mb-4">Principii importante</h3>
+                <div className="grid md:grid-cols-2 gap-3">
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">📅</span>
+                    <span className="text-blue-800 text-sm">Fă programul zilnic sau de minimum 5 ori pe săptămână</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">🐌</span>
+                    <span className="text-blue-800 text-sm">Mișcă-te fără grabă, într-un ritm confortabil</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">⚠️</span>
+                    <span className="text-blue-800 text-sm">Dacă apare durerea oprește-te; oboseala ușoară este normală</span>
+                  </div>
+                  <div className="flex items-start p-3 bg-blue-100 rounded-lg">
+                    <span className="text-blue-600 mr-2">⏱️</span>
+                    <span className="text-blue-800 text-sm">Poți împărți programul în 2 sesiuni de 15 minute</span>
+                  </div>
+                </div>
               </div>
-              
-              <div className="bg-purple-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-purple-900 mb-3">{t.dailyTips.regularMovement.seniors}</h3>
-                <ul className="text-purple-800 text-sm space-y-2">
-                  <li>• Plimbări în ritm moderat</li>
-                  <li>• Exerciții pe scaun</li>
-                  <li>• Stretching zilnic</li>
-                  <li>• Exerciții de echilibru</li>
-                  <li>• Yoga pentru seniori</li>
-                  <li>• Activități de grădină</li>
-                </ul>
+
+              {/* Simple 15-Minute Movement */}
+              <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <div className="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm mr-3">
+                    15min
+                  </div>
+                  <h3 className="font-semibold text-orange-900 text-lg">Mișcare simplă 15 minute</h3>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="bg-orange-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-orange-600 mr-2">🚶</span>
+                      <h4 className="font-semibold text-orange-900">Mers pe jos</h4>
+                    </div>
+                    <p className="text-orange-800 text-sm">
+                      În jurul blocului, până la birou sau până la magazin
+                    </p>
+                  </div>
+
+                  <div className="bg-orange-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-orange-600 mr-2">🪑</span>
+                      <h4 className="font-semibold text-orange-900">Ridicat de pe scaun</h4>
+                    </div>
+                    <p className="text-orange-800 text-sm">
+                      5–10 ridicări lente, ținându-te de spătar
+                    </p>
+                  </div>
+
+                  <div className="bg-orange-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-orange-600 mr-2">🏢</span>
+                      <h4 className="font-semibold text-orange-900">Urcat pe scări</h4>
+                    </div>
+                    <p className="text-orange-800 text-sm">
+                      1–2 etaje pe scări, dacă este posibil, în ritm lent
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-            
-            <div className="bg-yellow-50 p-6 rounded-lg">
-              <h3 className="font-semibold text-yellow-900 mb-3">{t.dailyTips.regularMovement.importantPrinciples}</h3>
-              <div className="grid md:grid-cols-2 gap-4">
-                <ul className="text-yellow-800 text-sm space-y-2">
-                  <li>• Începe cu 10-15 minute pe zi</li>
-                  <li>• Crește treptat intensitatea</li>
-                  <li>• Ascultă-ți corpul și odihnește-te când este nevoie</li>
-                  <li>• Variază tipurile de exerciții</li>
-                </ul>
-                <ul className="text-yellow-800 text-sm space-y-2">
-                  <li>• Evită exercițiile intense când ești obosit</li>
-                  <li>• Hidratează-te corespunzător</li>
-                  <li>• Consultă medicul înainte de un program nou</li>
-                  <li>• Fă din mișcare o rutină plăcută</li>
-                </ul>
+
+              {/* Chair Exercises */}
+              <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <h3 className="font-semibold text-purple-900 text-lg mb-4">Mișcări pe scaun, ideal pentru început</h3>
+                
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="bg-purple-100 p-4 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center">
+                        <span className="text-purple-600 mr-2">🙌</span>
+                        <h4 className="font-semibold text-purple-900">Ridicări de brațe</h4>
+                      </div>
+                      <span className="text-purple-600 font-bold">10x</span>
+                    </div>
+                    <p className="text-purple-800 text-sm">Deasupra capului</p>
+                  </div>
+
+                  <div className="bg-purple-100 p-4 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center">
+                        <span className="text-purple-600 mr-2">🔄</span>
+                        <h4 className="font-semibold text-purple-900">Rotiri de umeri</h4>
+                      </div>
+                      <span className="text-purple-600 font-bold">10+10</span>
+                    </div>
+                    <p className="text-purple-800 text-sm">10 înainte, 10 înapoi</p>
+                  </div>
+
+                  <div className="bg-purple-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-purple-600 mr-2">🦵</span>
+                      <h4 className="font-semibold text-purple-900">Ridicări de genunchi</h4>
+                    </div>
+                    <p className="text-purple-800 text-sm">Alternative, stând pe scaun</p>
+                  </div>
+
+                  <div className="bg-purple-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-purple-600 mr-2">🦢</span>
+                      <h4 className="font-semibold text-purple-900">Întinderi ale gâtului</h4>
+                    </div>
+                    <p className="text-purple-800 text-sm">Stânga/dreapta, fără forțare</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -420,70 +724,96 @@ export const DailyTipsPage: React.FC = () => {
               {t.dailyTips.balancedDiet.description}
             </p>
             
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-green-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-green-900 mb-3">{t.dailyTips.balancedDiet.recommendedFoods}</h3>
-                <ul className="text-green-800 text-sm space-y-2">
-                  <li>• Pește bogat în omega-3 (somon, macrou)</li>
-                  <li>• Legume cu frunze verzi</li>
-                  <li>• Fructe de pădure (afine, mure)</li>
-                  <li>• Nuci și semințe</li>
-                  <li>• Avocado și ulei de măsline</li>
-                  <li>• Legume colorate (morcovi, ardei)</li>
-                  <li>• Cereale integrale (quinoa, ovăz)</li>
-                </ul>
-              </div>
-              
-              <div className="bg-red-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-red-900 mb-3">{t.dailyTips.balancedDiet.foodsToLimit}</h3>
-                <ul className="text-red-800 text-sm space-y-2">
-                  <li>• Zahăr rafinat și dulciuri procesate</li>
-                  <li>• Alimente ultra-procesate</li>
-                  <li>• Excesul de soia (poate interfera cu tiroida)</li>
-                  <li>• Alcool în exces</li>
-                  <li>• Cofeina în exces</li>
-                  <li>• Alimente bogate în iod (pentru unii)</li>
-                  <li>• Gluten (dacă ești sensibil)</li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="bg-orange-50 p-6 rounded-lg">
-              <h3 className="font-semibold text-orange-900 mb-4">{t.dailyTips.balancedDiet.balancedMealIdeas}</h3>
-              <div className="grid md:grid-cols-3 gap-4">
-                <div>
-                  <h4 className="font-medium text-orange-800 mb-2">{t.dailyTips.balancedDiet.breakfast}</h4>
-                  <ul className="text-orange-700 text-sm space-y-1">
-                    <li>• Ovăz cu fructe de pădure</li>
-                    <li>• Omletă cu legume</li>
-                    <li>• Smoothie verde cu spanac</li>
-                    <li>• Pâine integrală cu avocado</li>
-                  </ul>
+            <div className="space-y-6">
+              {/* Anti-inflammatory Diet */}
+              <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <h3 className="font-semibold text-green-900 text-lg mb-4">Dieta anti-inflamatoare</h3>
+                
+                <div className="space-y-4">
+                  {/* Optimal Content */}
+                  <div className="bg-green-100 p-4 rounded-lg">
+                    <div className="flex items-start mb-3">
+                      <span className="text-green-600 mr-2">✅</span>
+                      <h4 className="font-semibold text-green-900">Un conținut optim de:</h4>
+                    </div>
+                    <div className="text-green-800 text-sm space-y-2 ml-6">
+                      <div className="flex items-start">
+                        <span className="text-green-600 mr-2">🥩</span>
+                        <span>Proteine, fibre și acizi grași nesaturați</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-green-600 mr-2">💊</span>
+                        <span>Vitamine și minerale (seleniu, potasiu, iod, cupru, zinc, magneziu, fier)</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-green-600 mr-2">🌟</span>
+                        <span>Vitaminele A, C, D, E și complexul de vitamine B</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Reductions */}
+                  <div className="bg-yellow-100 p-4 rounded-lg">
+                    <div className="flex items-start mb-3">
+                      <span className="text-yellow-600 mr-2">⚠️</span>
+                      <h4 className="font-semibold text-yellow-900">Reducerea:</h4>
+                    </div>
+                    <div className="text-yellow-800 text-sm space-y-2 ml-6">
+                      <div className="flex items-start">
+                        <span className="text-yellow-600 mr-2">🥛</span>
+                        <span>Lactozei</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-yellow-600 mr-2">🌾</span>
+                        <span>Glutenului (conține gliadină, o proteină ce interacționează cu antigenii tiroidieni)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Limitations */}
+                  <div className="bg-red-100 p-4 rounded-lg">
+                    <div className="flex items-start mb-3">
+                      <span className="text-red-600 mr-2">🚫</span>
+                      <h4 className="font-semibold text-red-900">Limitarea:</h4>
+                    </div>
+                    <div className="text-red-800 text-sm ml-6">
+                      <div className="flex items-start">
+                        <span className="text-red-600 mr-2">🏭</span>
+                        <span>Alimentelor procesate și ultra-procesate</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-medium text-orange-800 mb-2">{t.dailyTips.balancedDiet.lunch}</h4>
-                  <ul className="text-orange-700 text-sm space-y-1">
-                    <li>• Salată cu somon la grătar</li>
-                    <li>• Supă de legume cu quinoa</li>
-                    <li>• Wrap cu pui și legume</li>
-                    <li>• Bowl cu legume și hummus</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-medium text-orange-800 mb-2">{t.dailyTips.balancedDiet.dinner}</h4>
-                  <ul className="text-orange-700 text-sm space-y-1">
-                    <li>• Pește cu legume la abur</li>
-                    <li>• Curry de legume cu orez brun</li>
-                    <li>• Pui la cuptor cu cartofi dulci</li>
-                    <li>• Tocană de linte cu legume</li>
-                  </ul>
-                </div>
               </div>
-            </div>
-            
-            <div className="bg-blue-50 p-6 rounded-lg">
-              <h3 className="font-semibold text-blue-900 mb-3">{t.dailyTips.balancedDiet.simpleRecipes}</h3>
-              <div className="grid md:grid-cols-3 gap-6">
+
+              {/* Recipes Section */}
+              <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <span className="text-blue-600 mr-2 text-2xl">👩‍🍳</span>
+                  <h3 className="font-semibold text-blue-900 text-lg">Rețete</h3>
+                </div>
+                
+                <div className="bg-blue-100 p-4 rounded-lg">
+                  <div className="text-blue-800 space-y-3">
+                    <div className="flex items-start">
+                      <span className="text-blue-600 mr-2">📅</span>
+                      <span className="text-sm">
+                        <strong>Mai jos găsești 3 rețete</strong> potrivite cu cerințele nutriționale ale acestei afecțiuni. Te vei putea inspira.
+                      </span>
+                    </div>
+                    
+                    {/* <div className="flex items-start">
+                      <span className="text-blue-600 mr-2">🤝</span>
+                      <span className="text-sm">
+                        De asemenea, <strong>și tu poți încărca rețetele tale favorite</strong> care îți fac bine, pentru ca și alți membri ai comunității noastre să le poată găti.
+                      </span>
+                    </div> */}
+
+                    
+                  </div>
+                  
+                </div>
+                <div className="grid md:grid-cols-3 gap-6 mt-4">
                 {weeklyRecipes.map((recipe) => (
                   <div key={recipe.id} className="bg-white p-4 rounded-lg">
                     <h4 className="font-semibold text-gray-900 mb-2">{recipe.title}</h4>
@@ -511,7 +841,10 @@ export const DailyTipsPage: React.FC = () => {
                   </div>
                 ))}
               </div>
+              </div>
             </div>
+            
+            
           </div>
         )}
       </Card>
@@ -539,75 +872,70 @@ export const DailyTipsPage: React.FC = () => {
               {t.dailyTips.meaningfulActivities.description}
             </p>
             
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-pink-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-pink-900 mb-3">{t.dailyTips.meaningfulActivities.creativeHobbies}</h3>
-                <ul className="text-pink-800 text-sm space-y-2">
-                  <li>• Pictură sau desen</li>
-                  <li>• Tricotaj sau croșetat</li>
-                  <li>• Scrapbooking sau jurnal</li>
-                  <li>• Fotografie</li>
-                  <li>• Ceramică sau sculptură</li>
-                  <li>• Muzică (cântat sau învățat instrumente)</li>
-                  <li>• Scris creativ sau poezie</li>
-                </ul>
+            <div className="space-y-6">
+              {/* Joyful Movement with Loved Ones */}
+              <div className="bg-pink-50 p-6 rounded-lg border-l-4 border-pink-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <span className="text-pink-600 mr-2 text-2xl">💃</span>
+                  <h3 className="font-semibold text-pink-900 text-lg">Mișcarea făcută cu bucurie</h3>
+                </div>
+                <div className="bg-pink-100 p-4 rounded-lg">
+                  <p className="text-pink-800 text-sm leading-relaxed">
+                    Timpul petrecut cu oamenii dragi - <strong>cheamă cu tine un membru al familiei sau un prieten bun</strong>, și mișcarea regulată va fi mai plăcută.
+                  </p>
+                </div>
               </div>
-              
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-blue-900 mb-3">{t.dailyTips.meaningfulActivities.socialActivities}</h3>
-                <ul className="text-blue-800 text-sm space-y-2">
-                  <li>• Voluntariat în comunitate</li>
-                  <li>• Participarea la cluburi de lectură</li>
-                  <li>• Cursuri de dans sau arte</li>
-                  <li>• Grupuri de suport sau terapie</li>
-                  <li>• Activități religioase sau spirituale</li>
-                  <li>• Organizarea de evenimente pentru prieteni</li>
-                  <li>• Mentoratul sau predarea</li>
-                </ul>
+
+              {/* Creative Acts */}
+              <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <span className="text-purple-600 mr-2 text-2xl">🎨</span>
+                  <h3 className="font-semibold text-purple-900 text-lg">Actele de creație</h3>
+                </div>
+                <div className="bg-purple-100 p-4 rounded-lg">
+                  <p className="text-purple-800 text-sm leading-relaxed">
+                    Dacă îți place să meșterești ceva, <strong>fă-o fără reținere</strong>; te va bucura mai mult decât te aștepți. Pictează, dansează, ascultă muzică, sau doar privește un colț din natură.
+                  </p>
+                </div>
               </div>
-              
-              <div className="bg-green-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-green-900 mb-3">{t.dailyTips.meaningfulActivities.natureActivities}</h3>
-                <ul className="text-green-800 text-sm space-y-2">
-                  <li>• Grădinăritul și îngrijirea plantelor</li>
-                  <li>• Drumeții și explorarea naturii</li>
-                  <li>• Observarea păsărilor</li>
-                  <li>• Camping sau picnic-uri</li>
-                  <li>• Colectarea de pietre sau frunze</li>
-                  <li>• Pescuitul sau vânătoarea (dacă vă place)</li>
-                  <li>• Activități de conservare a mediului</li>
-                </ul>
+
+              {/* Volunteering */}
+              <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <span className="text-blue-600 mr-2 text-2xl">🤝</span>
+                  <h3 className="font-semibold text-blue-900 text-lg">Voluntariatul</h3>
+                </div>
+                <div className="bg-blue-100 p-4 rounded-lg">
+                  <p className="text-blue-800 text-sm leading-relaxed">
+                    Caută în comunitatea ta <strong>un loc unde este nevoie de ajutor</strong> și aportul tău îți va aduce sens și bucurie.
+                  </p>
+                </div>
               </div>
-              
-              <div className="bg-purple-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-purple-900 mb-3">{t.dailyTips.meaningfulActivities.personalDevelopment}</h3>
-                <ul className="text-purple-800 text-sm space-y-2">
-                  <li>• Învățarea unei limbi străine</li>
-                  <li>• Cursuri online sau workshop-uri</li>
-                  <li>• Cititul pentru dezvoltare personală</li>
-                  <li>• Meditația sau mindfulness</li>
-                  <li>• Planificarea și atingerea obiectivelor</li>
-                  <li>• Călătorii și explorarea culturii</li>
-                  <li>• Dezvoltarea abilităților profesionale</li>
-                </ul>
+
+              {/* Mindful Moments */}
+              <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <span className="text-green-600 mr-2 text-2xl">🧘</span>
+                  <h3 className="font-semibold text-green-900 text-lg">Momentele de liniște conștientă (precum mindfulness-ul)</h3>
+                </div>
+                <div className="bg-green-100 p-4 rounded-lg">
+                  <p className="text-green-800 text-sm leading-relaxed">
+                    Stai în liniște, într-o poziție confortabilă și <strong>ascultă doar sunetele din jur</strong>, ca mai apoi să te concentrezi doar pe propria ta respirație. Vei vedea că acel moment prezent e neprețuit.
+                  </p>
+                </div>
               </div>
-            </div>
-            
-            <div className="bg-yellow-50 p-6 rounded-lg">
-              <h3 className="font-semibold text-yellow-900 mb-3">{t.dailyTips.meaningfulActivities.findingRightActivity}</h3>
-              <div className="grid md:grid-cols-2 gap-4">
-                <ul className="text-yellow-800 text-sm space-y-2">
-                  <li>• Reflectează la ce îți place să faci în timpul liber</li>
-                  <li>• Încearcă activități noi fără presiune</li>
-                  <li>• Începe cu activități simple și accesibile</li>
-                  <li>• Caută grupuri locale cu interese similare</li>
-                </ul>
-                <ul className="text-yellow-800 text-sm space-y-2">
-                  <li>• Nu te grăbi să găsești "hobby-ul perfect"</li>
-                  <li>• Permite-ți să experimentezi și să te distrezi</li>
-                  <li>• Consideră activitățile care îți folosesc talentele</li>
-                  <li>• Găsește un echilibru între timp pentru tine și socializare</li>
-                </ul>
+
+              {/* Hobbies with Friends */}
+              <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <span className="text-orange-600 mr-2 text-2xl">👭</span>
+                  <h3 className="font-semibold text-orange-900 text-lg">Hobby-urile practicate împreună cu prietenii</h3>
+                </div>
+                <div className="bg-orange-100 p-4 rounded-lg">
+                  <p className="text-orange-800 text-sm leading-relaxed">
+                    <strong>Găsești hobby-uri comune cu prietenele tale</strong> și practicați împreună, măcar o dată pe săptămână. Vă veți distra și relaxa.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

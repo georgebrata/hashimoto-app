@@ -13,10 +13,10 @@ export const availableLanguages: LanguageOption[] = [
     nativeName: 'Română',
     flag: '🇷🇴'
   },
-  {
-    code: 'th',
-    name: 'Thai',
-    nativeName: 'ไทย',
-    flag: '🇹🇭'
-  }
+  // {
+  //   code: 'th',
+  //   name: 'Thai',
+  //   nativeName: 'ไทย',
+  //   flag: '🇹🇭'
+  // }
 ];

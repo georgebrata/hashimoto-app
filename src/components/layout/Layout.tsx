@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Navigation } from './Navigation';
-import { Footer } from './Footer';
+// import { Footer } from './Footer';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -18,7 +18,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Desktop layout */}
       <div className="hidden md:flex">
         {/* Sidebar */}
-        <div className="w-64 bg-white shadow-sm">
+        <div className="w-80 bg-white shadow-sm">
           <div className="sticky top-0 h-screen overflow-y-auto">
             <Navigation isOpen={true} onToggle={() => {}} />
           </div>
@@ -29,7 +29,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           <main className="p-6 flex-1" style={{ minHeight: 'calc(100vh - 120px)' }}>
             {children}
           </main>
-          <Footer />
+          {/* <Footer /> */}
         </div>
       </div>
 
@@ -42,7 +42,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           <main className="p-4 flex-1" style={{ minHeight: 'calc(100vh - 120px)' }}>
             {children}
           </main>
-          <Footer />
+          {/* <Footer /> */}
         </div>
       </div>
     </div>

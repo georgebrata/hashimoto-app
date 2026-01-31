@@ -5,7 +5,7 @@ export const Footer: React.FC = () => {
     <footer className="mt-auto py-5 border-t border-gray-200 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-sm text-gray-500">
+          {/* <p className="text-sm text-gray-500">
             Crafted with ❤️ + 🤖 by{' '}
             <a 
               href="https://georgebrata.ro" 
@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
             >
               George
             </a>
-          </p>
+          </p> */}
         </div>
       </div>
     </footer>
