@@ -46,7 +46,8 @@ export const ro: TranslationKeys = {
     whoIsHashimoto: "Cine este dl. Hashimoto?",
     howManifests: "Cum se manifestă dl. Hashimoto?",
     whatLikes: "Ce îi place dl. Hashimoto?",
-    readyToTakeControl: "Gata să Preiei Controlul?",
+    readyToTakeControl: "Ești gata să preiei controlul?",
+    readyToTakeControlDescription: "Explorează tips-urile noastre zilnice și instrumentele de monitorizare pentru a începe să îți gestionezi eficient simptomele.",
     exploreDaily: "Explorează Tips-uri zilnice",
     startTracking: "Vezi Grafice și Date personale"
   },

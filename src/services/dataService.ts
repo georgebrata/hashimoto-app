@@ -30,39 +30,25 @@ class DataService {
   private initialized = false;
 
   /**
-   * Initialize the data service with mock data if needed
+   * Initialize the data service with fresh mock data
+   * Clears existing data and writes fresh data on every app initialization
    */
   async initialize(): Promise<void> {
     if (this.initialized) return;
 
-    // Initialize with mock data if no data exists
-    if (!storage.exists('user')) {
-      storage.set('user', mockUser);
-    }
-    if (!storage.exists('dailyTracking')) {
-      storage.set('dailyTracking', mockDailyTracking);
-    }
-    if (!storage.exists('medicalData')) {
-      storage.set('medicalData', mockMedicalData);
-    }
-    if (!storage.exists('recipes')) {
-      storage.set('recipes', mockRecipes);
-    }
-    if (!storage.exists('chatMessages')) {
-      storage.set('chatMessages', mockChatMessages);
-    }
-    if (!storage.exists('chatRooms')) {
-      storage.set('chatRooms', mockChatRooms);
-    }
-    if (!storage.exists('reminders')) {
-      storage.set('reminders', mockReminders);
-    }
-    if (!storage.exists('symptoms')) {
-      storage.set('symptoms', mockSymptoms);
-    }
-    if (!storage.exists('exercises')) {
-      storage.set('exercises', mockExercises);
-    }
+    // Clear all existing data from sessionStorage
+    storage.clear();
+
+    // Write fresh mock data
+    storage.set('user', mockUser);
+    storage.set('dailyTracking', mockDailyTracking);
+    storage.set('medicalData', mockMedicalData);
+    storage.set('recipes', mockRecipes);
+    storage.set('chatMessages', mockChatMessages);
+    storage.set('chatRooms', mockChatRooms);
+    storage.set('reminders', mockReminders);
+    storage.set('symptoms', mockSymptoms);
+    storage.set('exercises', mockExercises);
 
     this.initialized = true;
   }

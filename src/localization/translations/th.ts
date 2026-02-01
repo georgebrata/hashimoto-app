@@ -47,6 +47,7 @@ export const th: TranslationKeys = {
     howManifests: "คุณฮาชิโมโต้แสดงอาการอย่างไร?",
     whatLikes: "คุณฮาชิโมโต้ชอบอะไร?",
     readyToTakeControl: "พร้อมที่จะควบคุมแล้วหรือยัง?",
+    readyToTakeControlDescription: "สำรวจเคล็ดลับประจำวันและเครื่องมือติดตามของเราเพื่อเริ่มจัดการอาการของคุณอย่างมีประสิทธิภาพ",
     exploreDaily: "สำรวจคำแนะนำประจำวัน",
     startTracking: "เริ่มติดตาม"
   },

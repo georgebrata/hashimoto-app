@@ -58,6 +58,7 @@ export interface TranslationKeys {
     howManifests: string;
     whatLikes: string;
     readyToTakeControl: string;
+    readyToTakeControlDescription: string;
     exploreDaily: string;
     startTracking: string;
   };

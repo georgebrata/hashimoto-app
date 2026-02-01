@@ -385,7 +385,7 @@ export const TrackingPage: React.FC = () => {
                     <span className="mt-1">
                       {last30Days.length > 0 ? (
                         <span className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">
-                          {last30Days[0]?.dietType || 'Anti-inflammatory'}
+                          mediterranean
                         </span>
                       ) : (
                         <span className="text-gray-400">{t.tracking.noData}</span>
@@ -634,7 +634,8 @@ export const TrackingPage: React.FC = () => {
                       <span className="text-sm text-orange-600">{t.tracking.inTwoWeeks}</span>
                     </div>
                     <div className="text-lg font-semibold text-orange-600 mb-1">
-                      {t.tracking.doctor} {user?.treatingPhysician || 'Popescu Maria'}
+                      {/* {t.tracking.doctor} {user?.treatingPhysician || 'Popescu Maria'} */}
+                      {user?.treatingPhysician || 'Popescu Maria'}
                     </div>
                     <div className="text-sm text-gray-600 mb-3">
                       {t.tracking.routineCheckup}

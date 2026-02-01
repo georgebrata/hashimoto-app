@@ -312,7 +312,7 @@ export const DiseaseInfoPage: React.FC = () => {
           {t.diseaseInfo.readyToTakeControl}
         </h3>
         <p className="text-gray-600 mb-6">
-          Explore our daily tips and tracking tools to start managing your symptoms effectively.
+          {t.diseaseInfo.readyToTakeControlDescription}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button variant="primary" onClick={() => navigate('/daily-tips')}>

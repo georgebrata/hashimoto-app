@@ -47,6 +47,7 @@ export const en: TranslationKeys = {
     howManifests: "How does Mr. Hashimoto manifest?",
     whatLikes: "What does Mr. Hashimoto like?",
     readyToTakeControl: "Ready to Take Control?",
+    readyToTakeControlDescription: "Explore our daily tips and tracking tools to start managing your symptoms effectively.",
     exploreDaily: "Explore Daily Tips",
     startTracking: "Start Tracking"
   },

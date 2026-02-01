@@ -4,16 +4,14 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
 import { useLocalization } from '../localization/LocalizationContext';
-import { 
-  Wind, 
-  Brain, 
-  Activity, 
-  Utensils, 
+import {
+  Wind,
+  Activity,
+  Utensils,
   Heart,
   Play,
   Pause,
   RotateCcw,
-  Clock,
   ChevronDown,
   ChevronRight
 } from 'lucide-react';
@@ -29,8 +27,8 @@ export const DailyTipsPage: React.FC = () => {
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null);
 
   const toggleSection = (sectionId: string) => {
-    setExpandedSections(prev => 
-      prev.includes(sectionId) 
+    setExpandedSections(prev =>
+      prev.includes(sectionId)
         ? prev.filter(id => id !== sectionId)
         : [...prev, sectionId]
     );
@@ -45,7 +43,7 @@ export const DailyTipsPage: React.FC = () => {
   // Timer effect for exercises
   useEffect(() => {
     let interval: NodeJS.Timeout;
-    
+
     if (isExerciseActive && selectedExercise) {
       interval = setInterval(() => {
         setExerciseTimer(prev => {
@@ -58,26 +56,26 @@ export const DailyTipsPage: React.FC = () => {
         });
       }, 1000);
     }
-    
+
     return () => clearInterval(interval);
   }, [isExerciseActive, selectedExercise]);
 
   // Breathing animation effect for 4-1-4-1 pattern
   useEffect(() => {
     let breathingInterval: NodeJS.Timeout;
-    
+
     if (isExerciseActive && selectedExercise?.type === 'breathing') {
       const breathingCycle = [4, 1, 4, 1]; // inhale, hold, exhale, hold empty
       let phaseTimer = 0;
-      
+
       breathingInterval = setInterval(() => {
         phaseTimer++;
-        
+
         if (phaseTimer >= breathingCycle[breathingPhase]) {
           setBreathingPhase(prev => (prev + 1) % 4);
           phaseTimer = 0;
         }
-        
+
         // Update current step based on breathing phase
         setCurrentStep(breathingPhase + 1); // Instructions are 1-indexed
       }, 1000);
@@ -85,7 +83,7 @@ export const DailyTipsPage: React.FC = () => {
       setBreathingPhase(0);
       setCurrentStep(0);
     }
-    
+
     return () => clearInterval(breathingInterval);
   }, [isExerciseActive, selectedExercise, breathingPhase]);
 
@@ -132,29 +130,22 @@ export const DailyTipsPage: React.FC = () => {
 
   const getBreathingPhaseText = () => {
     const phases = [
-      "Inhale slowly through your nose for 4 counts",
-      "Hold your breath for 1 count", 
-      "Exhale slowly through your mouth for 4 counts",
-      "Hold empty for 1 count"
+      "Inspiră lent pe nas timp de 4 secunde",
+      "Ține respirația 1 secundă",
+      "Expiră lent pe gură timp de 4 secunde",
+      "Ține gol 1 secundă"
     ];
     return phases[breathingPhase];
   };
 
   const getBreathingInstructions = () => [
-    "Sit comfortably with your back straight",
-    "Inhale slowly through your nose for 4 counts",
-    "Hold your breath for 1 count",
-    "Exhale slowly through your mouth for 4 counts", 
-    "Hold empty for 1 count",
-    "Repeat for 2 minutes"
+    "Stai confortabil cu spatele drept",
+    "Inspiră lent pe nas timp de 4 secunde",
+    "Ține respirația 1 secundă",
+    "Expiră lent pe gură timp de 4 secunde",
+    "Ține gol 1 secundă",
+    "Repetă timp de 2 minute"
   ];
-
-  const exercisesByType = {
-    breathing: exercises.filter(e => e.type === 'breathing'),
-    grounding: exercises.filter(e => e.type === 'grounding'),
-    movement: exercises.filter(e => e.type === 'movement'),
-    relaxation: exercises.filter(e => e.type === 'relaxation')
-  };
 
   const weeklyRecipes = recipes.slice(0, 3);
 
@@ -186,13 +177,13 @@ export const DailyTipsPage: React.FC = () => {
             <ChevronRight className="h-6 w-6 text-gray-500" />
           )}
         </button>
-        
+
         {isExpanded('stress-management') && (
           <div className="mt-6 space-y-6">
             <p className="text-gray-700 leading-relaxed">
               {t.dailyTips.stressManagement.description}
             </p>
-            
+
             <div className="space-y-6">
               {/* Technique 1: 4-1-4-1 Breathing */}
               <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
@@ -221,7 +212,20 @@ export const DailyTipsPage: React.FC = () => {
                       <div className="text-2xl font-bold text-blue-600">1s</div>
                     </div>
                   </div>
-                  <p className="text-sm italic">Fă acest exercițiu 2-3 minute și vei vedea că relaxarea apare.</p>
+                  <p className="text-sm italic mb-4">Fă acest exercițiu 2-3 minute și vei vedea că relaxarea apare.</p>
+                  <div className="flex justify-center">
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => {
+                        const breathingExercise = exercises.find(ex => ex.type === 'breathing');
+                        if (breathingExercise) startExercise(breathingExercise);
+                      }}
+                      leftIcon={<Play className="h-4 w-4" />}
+                    >
+                      Începe exercițiul
+                    </Button>
+                  </div>
                 </div>
               </div>
 
@@ -317,7 +321,7 @@ export const DailyTipsPage: React.FC = () => {
                       <div className="font-medium">Întinde-te</div>
                     </div>
                     <div className="text-center p-3 bg-orange-100 rounded-lg">
-                      <div className="text-2xl mb-2">🚶</div>
+                      <div className="text-2xl mb-2">🏃</div>
                       <div className="font-medium">Mergi</div>
                     </div>
                   </div>
@@ -375,13 +379,13 @@ export const DailyTipsPage: React.FC = () => {
             <ChevronRight className="h-6 w-6 text-gray-500" />
           )}
         </button>
-        
+
         {isExpanded('sleep-hygiene') && (
           <div className="mt-6 space-y-6">
             <p className="text-gray-700 leading-relaxed">
               {t.dailyTips.sleepHygiene.description}
             </p>
-            
+
             <div className="space-y-6">
               {/* Introduction */}
               <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400">
@@ -452,7 +456,7 @@ export const DailyTipsPage: React.FC = () => {
               {/* 15-Minute Sleep Routine */}
               <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
                 <h3 className="font-semibold text-green-900 text-lg mb-4">Rutina de 15 minute pentru somn</h3>
-                
+
                 {/* Minutes 0-5: Disconnect */}
                 <div className="mb-6 bg-green-100 p-4 rounded-lg">
                   <div className="flex items-center mb-3">
@@ -572,13 +576,13 @@ export const DailyTipsPage: React.FC = () => {
             <ChevronRight className="h-6 w-6 text-gray-500" />
           )}
         </button>
-        
+
         {isExpanded('regular-movement') && (
           <div className="mt-6 space-y-6">
             <p className="text-gray-700 leading-relaxed">
               {t.dailyTips.regularMovement.description}
             </p>
-            
+
             <div className="space-y-6">
               {/* Introduction */}
               <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400">
@@ -610,52 +614,10 @@ export const DailyTipsPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Simple 15-Minute Movement */}
-              <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
-                <div className="flex items-center mb-4">
-                  <div className="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm mr-3">
-                    15min
-                  </div>
-                  <h3 className="font-semibold text-orange-900 text-lg">Mișcare simplă 15 minute</h3>
-                </div>
-                
-                <div className="space-y-4">
-                  <div className="bg-orange-100 p-4 rounded-lg">
-                    <div className="flex items-center mb-2">
-                      <span className="text-orange-600 mr-2">🚶</span>
-                      <h4 className="font-semibold text-orange-900">Mers pe jos</h4>
-                    </div>
-                    <p className="text-orange-800 text-sm">
-                      În jurul blocului, până la birou sau până la magazin
-                    </p>
-                  </div>
-
-                  <div className="bg-orange-100 p-4 rounded-lg">
-                    <div className="flex items-center mb-2">
-                      <span className="text-orange-600 mr-2">🪑</span>
-                      <h4 className="font-semibold text-orange-900">Ridicat de pe scaun</h4>
-                    </div>
-                    <p className="text-orange-800 text-sm">
-                      5–10 ridicări lente, ținându-te de spătar
-                    </p>
-                  </div>
-
-                  <div className="bg-orange-100 p-4 rounded-lg">
-                    <div className="flex items-center mb-2">
-                      <span className="text-orange-600 mr-2">🏢</span>
-                      <h4 className="font-semibold text-orange-900">Urcat pe scări</h4>
-                    </div>
-                    <p className="text-orange-800 text-sm">
-                      1–2 etaje pe scări, dacă este posibil, în ritm lent
-                    </p>
-                  </div>
-                </div>
-              </div>
-
               {/* Chair Exercises */}
               <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
                 <h3 className="font-semibold text-purple-900 text-lg mb-4">Mișcări pe scaun, ideal pentru început</h3>
-                
+
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="bg-purple-100 p-4 rounded-lg">
                     <div className="flex items-center justify-between mb-2">
@@ -696,6 +658,48 @@ export const DailyTipsPage: React.FC = () => {
                   </div>
                 </div>
               </div>
+
+              {/* Simple 15-Minute Movement */}
+              <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
+                <div className="flex items-center mb-4">
+                  <div className="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm mr-3">
+                    15min
+                  </div>
+                  <h3 className="font-semibold text-orange-900 text-lg">Mișcare simplă 15 minute</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="bg-orange-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-orange-600 mr-2">🚶</span>
+                      <h4 className="font-semibold text-orange-900">Mers pe jos</h4>
+                    </div>
+                    <p className="text-orange-800 text-sm">
+                      În jurul blocului, până la birou sau până la magazin
+                    </p>
+                  </div>
+
+                  <div className="bg-orange-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-orange-600 mr-2">🪑</span>
+                      <h4 className="font-semibold text-orange-900">Ridicat de pe scaun</h4>
+                    </div>
+                    <p className="text-orange-800 text-sm">
+                      5–10 ridicări lente, ținându-te de spătar
+                    </p>
+                  </div>
+
+                  <div className="bg-orange-100 p-4 rounded-lg">
+                    <div className="flex items-center mb-2">
+                      <span className="text-orange-600 mr-2">🏢</span>
+                      <h4 className="font-semibold text-orange-900">Urcat pe scări</h4>
+                    </div>
+                    <p className="text-orange-800 text-sm">
+                      1–2 etaje pe scări, dacă este posibil, în ritm lent
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         )}
@@ -717,18 +721,18 @@ export const DailyTipsPage: React.FC = () => {
             <ChevronRight className="h-6 w-6 text-gray-500" />
           )}
         </button>
-        
+
         {isExpanded('balanced-diet') && (
           <div className="mt-6 space-y-6">
             <p className="text-gray-700 leading-relaxed">
               {t.dailyTips.balancedDiet.description}
             </p>
-            
+
             <div className="space-y-6">
               {/* Anti-inflammatory Diet */}
               <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
                 <h3 className="font-semibold text-green-900 text-lg mb-4">Dieta anti-inflamatoare</h3>
-                
+
                 <div className="space-y-4">
                   {/* Optimal Content */}
                   <div className="bg-green-100 p-4 rounded-lg">
@@ -792,7 +796,7 @@ export const DailyTipsPage: React.FC = () => {
                   <span className="text-blue-600 mr-2 text-2xl">👩‍🍳</span>
                   <h3 className="font-semibold text-blue-900 text-lg">Rețete</h3>
                 </div>
-                
+
                 <div className="bg-blue-100 p-4 rounded-lg">
                   <div className="text-blue-800 space-y-3">
                     <div className="flex items-start">
@@ -801,7 +805,7 @@ export const DailyTipsPage: React.FC = () => {
                         <strong>Mai jos găsești 3 rețete</strong> potrivite cu cerințele nutriționale ale acestei afecțiuni. Te vei putea inspira.
                       </span>
                     </div>
-                    
+
                     {/* <div className="flex items-start">
                       <span className="text-blue-600 mr-2">🤝</span>
                       <span className="text-sm">
@@ -809,42 +813,42 @@ export const DailyTipsPage: React.FC = () => {
                       </span>
                     </div> */}
 
-                    
+
                   </div>
-                  
+
                 </div>
                 <div className="grid md:grid-cols-3 gap-6 mt-4">
-                {weeklyRecipes.map((recipe) => (
-                  <div key={recipe.id} className="bg-white p-4 rounded-lg">
-                    <h4 className="font-semibold text-gray-900 mb-2">{recipe.title}</h4>
-                    <p className="text-gray-600 text-sm mb-3">{recipe.description}</p>
-                    <div className="flex flex-wrap gap-1 mb-3">
-                      {recipe.isAntiInflammatory && (
-                        <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
-                          Anti-inflamator
-                        </span>
-                      )}
-                      {recipe.isLowGluten && (
-                        <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
-                          Fără gluten
-                        </span>
-                      )}
-                      {recipe.isLowLactose && (
-                        <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">
-                          Fără lactoză
-                        </span>
-                      )}
+                  {weeklyRecipes.map((recipe) => (
+                    <div key={recipe.id} className="bg-white p-4 rounded-lg">
+                      <h4 className="font-semibold text-gray-900 mb-2">{recipe.title}</h4>
+                      <p className="text-gray-600 text-sm mb-3">{recipe.description}</p>
+                      <div className="flex flex-wrap gap-1 mb-3">
+                        {recipe.isAntiInflammatory && (
+                          <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
+                            Anti-inflamator
+                          </span>
+                        )}
+                        {recipe.isLowGluten && (
+                          <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                            Fără gluten
+                          </span>
+                        )}
+                        {recipe.isLowLactose && (
+                          <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">
+                            Fără lactoză
+                          </span>
+                        )}
+                      </div>
+                      <Button variant="outline" size="sm">
+                        {t.dailyTips.common.viewRecipe}
+                      </Button>
                     </div>
-                    <Button variant="outline" size="sm">
-                      {t.dailyTips.common.viewRecipe}
-                    </Button>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
               </div>
             </div>
-            
-            
+
+
           </div>
         )}
       </Card>
@@ -865,13 +869,13 @@ export const DailyTipsPage: React.FC = () => {
             <ChevronRight className="h-6 w-6 text-gray-500" />
           )}
         </button>
-        
+
         {isExpanded('meaningful-activities') && (
           <div className="mt-6 space-y-6">
             <p className="text-gray-700 leading-relaxed">
               {t.dailyTips.meaningfulActivities.description}
             </p>
-            
+
             <div className="space-y-6">
               {/* Joyful Movement with Loved Ones */}
               <div className="bg-pink-50 p-6 rounded-lg border-l-4 border-pink-400 transform hover:scale-[1.02] transition-all duration-300 ease-in-out hover:shadow-lg">
@@ -942,74 +946,6 @@ export const DailyTipsPage: React.FC = () => {
         )}
       </Card>
 
-      {/* Exerciții de respirație - la sfârșitul paginii */}
-      <Card>
-        <button
-          onClick={() => toggleSection('breathing-exercises')}
-          className="w-full flex items-center justify-between text-left"
-        >
-          <div className="flex items-center">
-            <Wind className="h-8 w-8 text-indigo-500 mr-3" />
-            <h2 className="text-2xl font-semibold text-gray-900">{t.dailyTips.breathingExercises.title}</h2>
-          </div>
-          {isExpanded('breathing-exercises') ? (
-            <ChevronDown className="h-6 w-6 text-gray-500" />
-          ) : (
-            <ChevronRight className="h-6 w-6 text-gray-500" />
-          )}
-        </button>
-        
-        {isExpanded('breathing-exercises') && (
-          <div className="mt-6 grid md:grid-cols-2 gap-6">
-            {exercisesByType.breathing.map((exercise) => (
-              <Card key={exercise.id} hover>
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900 mb-2">{exercise.name}</h3>
-                    <p className="text-gray-600 text-sm mb-3">{exercise.description}</p>
-                    <div className="flex items-center text-sm text-gray-500 mb-4">
-                      <Clock className="h-4 w-4 mr-1" />
-                      {exercise.duration} {t.dailyTips.common.minutes}
-                    </div>
-                  </div>
-                </div>
-                <Button 
-                  variant="primary" 
-                  size="sm"
-                  onClick={() => startExercise(exercise)}
-                  leftIcon={<Play className="h-4 w-4" />}
-                >
-                  {t.dailyTips.breathingExercises.startExercise}
-                </Button>
-              </Card>
-            ))}
-            
-            {exercisesByType.grounding.map((exercise) => (
-              <Card key={exercise.id} hover>
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900 mb-2">{exercise.name}</h3>
-                    <p className="text-gray-600 text-sm mb-3">{exercise.description}</p>
-                    <div className="flex items-center text-sm text-gray-500 mb-4">
-                      <Clock className="h-4 w-4 mr-1" />
-                      {exercise.duration} {t.dailyTips.common.minutes}
-                    </div>
-                  </div>
-                </div>
-                <Button 
-                  variant="primary" 
-                  size="sm"
-                  onClick={() => startExercise(exercise)}
-                  leftIcon={<Brain className="h-4 w-4" />}
-                >
-                  {t.dailyTips.breathingExercises.startExercise}
-                </Button>
-              </Card>
-            ))}
-          </div>
-        )}
-      </Card>
-
       {/* Exercise Modal */}
       <Modal
         isOpen={!!selectedExercise}
@@ -1044,25 +980,24 @@ export const DailyTipsPage: React.FC = () => {
 
             {/* Instructions */}
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.dailyTips.common.instructions}</h3>
-              
+              {/* <h3 className="text-lg font-semibold text-gray-900 mb-4">{t.dailyTips.common.instructions}</h3> */}
+
               {/* Breathing Animation Circle */}
               {selectedExercise.type === 'breathing' && isExerciseActive && (
                 <div className="flex justify-center mb-6">
                   <div className="relative">
-                    <div 
-                      className={`w-32 h-32 rounded-full border-4 transition-all duration-1000 ease-in-out ${
-                        breathingPhase === 0 ? 'border-blue-500 bg-blue-100 scale-125' : // inhale
-                        breathingPhase === 1 ? 'border-blue-600 bg-blue-200 scale-125' : // hold
-                        breathingPhase === 2 ? 'border-green-500 bg-green-100 scale-75' : // exhale
-                        'border-green-600 bg-green-200 scale-75' // hold empty
-                      }`}
+                    <div
+                      className={`w-32 h-32 rounded-full border-4 transition-all duration-1000 ease-in-out ${breathingPhase === 0 ? 'border-blue-500 bg-blue-100 scale-125' : // inhale
+                          breathingPhase === 1 ? 'border-blue-600 bg-blue-200 scale-125' : // hold
+                            breathingPhase === 2 ? 'border-green-500 bg-green-100 scale-75' : // exhale
+                              'border-green-600 bg-green-200 scale-75' // hold empty
+                        }`}
                     />
                     <div className="absolute inset-0 flex items-center justify-center">
                       <span className="text-sm font-medium text-gray-700">
-                        {breathingPhase === 0 ? 'Inhale' :
-                         breathingPhase === 1 ? 'Hold' :
-                         breathingPhase === 2 ? 'Exhale' : 'Hold'}
+                        {breathingPhase === 0 ? 'Inspiră' :
+                          breathingPhase === 1 ? 'Ține' :
+                            breathingPhase === 2 ? 'Expiră' : 'Ține'}
                       </span>
                     </div>
                   </div>
@@ -1077,34 +1012,31 @@ export const DailyTipsPage: React.FC = () => {
                   </p>
                 </div>
               )}
-              
+
               <div className="space-y-3">
                 {(selectedExercise.type === 'breathing' ? getBreathingInstructions() : selectedExercise.instructions).map((instruction, index) => (
-                  <div 
+                  <div
                     key={index}
-                    className={`p-3 rounded-lg border-l-4 transition-all duration-300 ${
-                      selectedExercise.type === 'breathing' && isExerciseActive
-                        ? (index === currentStep 
-                            ? 'bg-blue-50 border-blue-500 transform scale-105' 
-                            : 'bg-gray-50 border-gray-300')
-                        : (index === currentStep 
-                            ? 'bg-blue-50 border-blue-500' 
-                            : 'bg-gray-50 border-gray-300')
-                    }`}
+                    className={`p-3 rounded-lg border-l-4 transition-all duration-300 ${selectedExercise.type === 'breathing' && isExerciseActive
+                        ? (index === currentStep
+                          ? 'bg-blue-50 border-blue-500 transform scale-105'
+                          : 'bg-gray-50 border-gray-300')
+                        : (index === currentStep
+                          ? 'bg-blue-50 border-blue-500'
+                          : 'bg-gray-50 border-gray-300')
+                      }`}
                   >
                     <div className="flex items-start">
-                      <span className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-medium mr-3 transition-colors duration-300 ${
-                        selectedExercise.type === 'breathing' && isExerciseActive && index === currentStep
+                      <span className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-medium mr-3 transition-colors duration-300 ${selectedExercise.type === 'breathing' && isExerciseActive && index === currentStep
                           ? 'bg-blue-500 text-white'
                           : 'bg-gray-200 text-gray-600'
-                      }`}>
+                        }`}>
                         {index + 1}
                       </span>
-                      <p className={`transition-colors duration-300 ${
-                        selectedExercise.type === 'breathing' && isExerciseActive && index === currentStep
+                      <p className={`transition-colors duration-300 ${selectedExercise.type === 'breathing' && isExerciseActive && index === currentStep
                           ? 'text-blue-900 font-medium'
                           : 'text-gray-700'
-                      }`}>
+                        }`}>
                         {instruction}
                       </p>
                     </div>
@@ -1120,10 +1052,10 @@ export const DailyTipsPage: React.FC = () => {
                 <span>{Math.round((exerciseTimer / (selectedExercise.duration * 60)) * 100)}%</span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-2">
-                <div 
+                <div
                   className="bg-blue-500 h-2 rounded-full transition-all duration-300"
-                  style={{ 
-                    width: `${Math.min((exerciseTimer / (selectedExercise.duration * 60)) * 100, 100)}%` 
+                  style={{
+                    width: `${Math.min((exerciseTimer / (selectedExercise.duration * 60)) * 100, 100)}%`
                   }}
                 />
               </div>

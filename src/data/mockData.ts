@@ -13,13 +13,13 @@ import {
 // Mock user data
 export const mockUser: User = {
   id: 'user_001',
-  name: 'Sarah Johnson',
+  name: 'Ioana Istrate',
   age: 34,
   sex: 'female',
   weight: 68,
   diagnosisDate: '2022-03-15',
   currentMedication: 'Levothyroxine 75mcg',
-  treatingPhysician: 'Dr. Emily Chen',
+  treatingPhysician: 'Dr. Popescu Maria',
   createdAt: '2024-01-15T10:00:00Z'
 };
 
@@ -75,24 +75,24 @@ export const mockMedicalData: MedicalData[] = [
 export const mockRecipes: Recipe[] = [
   {
     id: 'recipe_001',
-    title: 'Anti-Inflammatory Turmeric Chicken',
-    description: 'A warming, healing dish rich in anti-inflammatory spices',
+    title: 'Pui cu Turmeric Anti-inflamator',
+    description: 'O mâncare caldă și vindecătoare, bogată în condimente anti-inflamatorii',
     ingredients: [
-      '4 chicken thighs',
-      '2 tsp turmeric',
-      '1 tsp ginger',
-      '2 cloves garlic',
-      '1 cup coconut milk',
-      'Fresh herbs'
+      '4 pulpe de pui',
+      '2 lingurite turmeric',
+      '1 lingurita ghimbir',
+      '2 catei de usturoi',
+      '1 cană lapte de cocos',
+      'Ierburi aromate proaspete'
     ],
     instructions: [
-      'Season chicken with turmeric and salt',
-      'Sauté garlic and ginger',
-      'Add chicken and brown',
-      'Pour in coconut milk and simmer 20 minutes',
-      'Garnish with fresh herbs'
+      'Condimentează puiul cu turmeric și sare',
+      'Călește usturoiul și ghimbirul',
+      'Adaugă puiul și rumenește-l',
+      'Toarnă laptele de cocos și lasă să fiarbă 20 de minute',
+      'Garnisește cu ierburi proaspete'
     ],
-    tags: ['dinner', 'anti-inflammatory', 'protein'],
+    tags: ['cină', 'anti-inflamator', 'proteine'],
     isAntiInflammatory: true,
     isLowGluten: true,
     isLowLactose: true,
@@ -100,24 +100,24 @@ export const mockRecipes: Recipe[] = [
   },
   {
     id: 'recipe_002',
-    title: 'Healing Bone Broth',
-    description: 'Nutrient-dense broth to support gut health',
+    title: 'Supă Vindecătoare de Oase',
+    description: 'Supă bogată în nutrienți pentru susținerea sănătății intestinale',
     ingredients: [
-      '2 lbs grass-fed bones',
-      '2 tbsp apple cider vinegar',
-      '1 onion',
-      '2 carrots',
-      '2 celery stalks',
-      'Fresh herbs'
+      '1 kg oase de la animale crescute în pășune',
+      '2 linguri oțet de mere',
+      '1 ceapă',
+      '2 morcovi',
+      '2 tulpini țelină',
+      'Ierburi aromate proaspete'
     ],
     instructions: [
-      'Roast bones at 400°F for 30 minutes',
-      'Place in slow cooker with vegetables',
-      'Add vinegar and let sit 30 minutes',
-      'Cover with water and cook 24 hours',
-      'Strain and season to taste'
+      'Prăjește oasele la 200°C timp de 30 de minute',
+      'Pune-le în oala cu fierbere lentă cu legumele',
+      'Adaugă oțetul și lasă să stea 30 de minute',
+      'Acoperă cu apă și gătește 24 de ore',
+      'Strecoară și condimentează după gust'
     ],
-    tags: ['soup', 'healing', 'gut-health'],
+    tags: ['supă', 'vindecătoare', 'sănătate-intestinală'],
     isAntiInflammatory: true,
     isLowGluten: true,
     isLowLactose: true,
@@ -125,24 +125,24 @@ export const mockRecipes: Recipe[] = [
   },
   {
     id: 'recipe_003',
-    title: 'Thyroid-Supporting Seaweed Salad',
-    description: 'Iodine-rich salad to support thyroid function',
+    title: 'Salată de Alge Marine pentru Tiroidă',
+    description: 'Salată bogată în iod pentru susținerea funcției tiroidiene',
     ingredients: [
-      '1 cup wakame seaweed',
-      '2 cucumbers',
+      '1 cană alge wakame',
+      '2 castraveți',
       '1 avocado',
-      '2 tbsp sesame oil',
-      '1 tbsp rice vinegar',
-      'Sesame seeds'
+      '2 linguri ulei de susan',
+      '1 lingură oțet de orez',
+      'Semințe de susan'
     ],
     instructions: [
-      'Soak wakame in water for 10 minutes',
-      'Slice cucumbers and avocado',
-      'Combine with drained seaweed',
-      'Whisk oil and vinegar',
-      'Toss salad with dressing and seeds'
+      'Înmoaie algele wakame în apă timp de 10 minute',
+      'Taie castraveții și avocado în felii',
+      'Amestecă cu algele scurse',
+      'Bate uleiul cu oțetul',
+      'Amestecă salata cu dressingul și semințele'
     ],
-    tags: ['salad', 'iodine', 'thyroid-support'],
+    tags: ['salată', 'iod', 'susținere-tiroidă'],
     isAntiInflammatory: true,
     isLowGluten: true,
     isLowLactose: true,
@@ -242,8 +242,8 @@ export const mockReminders: Reminder[] = [
   {
     id: 'reminder_003',
     type: 'appointment',
-    title: 'Endocrinologist Appointment',
-    description: 'Quarterly check-up with Dr. Chen',
+    title: 'Programare endocrinolog',
+    description: 'Quarterly check-up with Dr. Popescu',
     time: '14:00',
     isActive: true,
     frequency: 'once'
@@ -306,62 +306,62 @@ export const mockSymptoms: SymptomInfo[] = [
 export const mockExercises: Exercise[] = [
   {
     id: 'exercise_001',
-    name: '4-1-4-1 Breathing',
+    name: 'Respirația 4-1-4-1',
     type: 'breathing',
     duration: 2,
-    description: 'A calming breathing technique to reduce stress and anxiety',
+    description: 'O tehnică de respirație calmantă pentru reducerea stresului și anxietății',
     instructions: [
-      'Sit comfortably with your back straight',
-      'Inhale slowly through your nose for 4 counts',
-      'Hold your breath for 1 count',
-      'Exhale slowly through your mouth for 4 counts',
-      'Hold empty for 1 count',
-      'Repeat for 2 minutes'
+      'Stai confortabil cu spatele drept',
+      'Inspiră lent pe nas timp de 4 secunde',
+      'Ține respirația 1 secundă',
+      'Expiră lent pe gură timp de 4 secunde',
+      'Ține gol 1 secundă',
+      'Repetă timp de 2 minute'
     ]
   },
   {
     id: 'exercise_002',
-    name: '5-4-3-2-1 Grounding',
+    name: 'Ancorarea 5-4-3-2-1',
     type: 'grounding',
     duration: 3,
-    description: 'A mindfulness technique to anchor yourself in the present moment',
+    description: 'O tehnică de mindfulness pentru a te ancora în momentul prezent',
     instructions: [
-      'Name 5 things you can see around you',
-      'Name 4 things you can touch',
-      'Name 3 things you can hear',
-      'Name 2 things you can smell',
-      'Name 1 thing you can taste',
-      'Take three deep breaths'
+      'Numește 5 lucruri pe care le poți vedea în jurul tău',
+      'Numește 4 lucruri pe care le poți atinge',
+      'Numește 3 lucruri pe care le poți auzi',
+      'Numește 2 lucruri pe care le poți mirosi',
+      'Numește 1 lucru pe care îl poți gusta',
+      'Fă trei respirații profunde'
     ]
   },
   {
     id: 'exercise_003',
-    name: 'Gentle Chair Stretches',
+    name: 'Întinderi Blânde pe Scaun',
     type: 'movement',
     duration: 15,
-    description: 'Low-impact stretching routine that can be done from a chair',
+    description: 'Rutină de stretching cu impact redus care poate fi făcută de pe scaun',
     instructions: [
-      'Neck rolls: Slowly roll your head in circles',
-      'Shoulder shrugs: Lift shoulders to ears, hold, release',
-      'Arm circles: Extend arms and make small circles',
-      'Seated spinal twist: Rotate torso left and right',
-      'Ankle rolls: Lift feet and rotate ankles',
-      'Deep breathing to finish'
+      'Rotiri de gât: Rotește încet capul în cercuri',
+      'Ridicări de umeri: Ridică umerii la urechi, ține, eliberează',
+      'Cercuri cu brațele: Întinde brațele și fă cercuri mici',
+      'Rotiri ale coloanei: Rotește torsul la stânga și la dreapta',
+      'Rotiri de glezne: Ridică picioarele și rotește gleznele',
+      'Respirație profundă pentru finalizare'
     ]
   },
   {
     id: 'exercise_004',
-    name: 'Progressive Muscle Relaxation',
+    name: 'Relaxarea Musculară Progresivă',
     type: 'relaxation',
     duration: 10,
-    description: 'Systematic tensing and relaxing of muscle groups',
+    description: 'Încordarea și relaxarea sistematică a grupurilor musculare',
     instructions: [
-      'Start with your toes, tense for 5 seconds',
-      'Release and notice the relaxation',
-      'Move up to your calves, repeat',
-      'Continue with thighs, abdomen, arms',
-      'Finish with shoulders, neck, and face',
-      'Lie still and enjoy the full-body relaxation'
+      'Începe cu degetele de la picioare, încordează timp de 5 secunde',
+      'Eliberează și observă relaxarea',
+      'Treci la gambe, repetă',
+      'Continuă cu coapsele, abdomenul, brațele',
+      'Termină cu umerii, gâtul și fața',
+      'Stai nemișcat și bucură-te de relaxarea întregului corp'
     ]
   }
 ];
